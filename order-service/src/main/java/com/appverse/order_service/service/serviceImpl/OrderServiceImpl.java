@@ -2,6 +2,7 @@
 package com.appverse.order_service.service.serviceImpl;
 
 import com.appverse.order_service.aggregate.OrderAggregate;
+import com.appverse.order_service.client.CartServiceClient;
 import com.appverse.order_service.dto.*;
 import com.appverse.order_service.enums.OrderStatus;
 import com.appverse.order_service.exception.InvalidOrderStatusTransitionException;
@@ -35,36 +36,36 @@ public class OrderServiceImpl implements OrderService {
     private final OrderFactory orderFactory;
     private final OrderAggregate aggregate;
     private final OrderEventPublisher eventPublisher;
+    private final CartServiceClient cartServiceClient;
 
-    private static final String ORDER_EVENTS_TOPIC = "order-events";
+    // private static final String ORDER_EVENTS_TOPIC = "order-events";
 
     @Override
-    @CacheEvict(
-        value = "ordersByUser",
-        key = "#userId"
-    )
+    @CacheEvict(value = "ordersByUser", key = "#userId")
     @Transactional
     public OrderResponse createOrder(String userId, CreateOrderRequest request) {
 
-         log.info("▶️ createOrder started");
+        log.info("▶️ createOrder started");
 
-    CustomerOrder order = orderFactory.create(userId, request);
-    log.info("✅ OrderFactory created order");
+        CustomerOrder order = orderFactory.create(userId, request);
+        log.info("✅ OrderFactory created order");
 
-    CustomerOrder savedOrder = orderRepository.save(order);
-    log.info("✅ Order saved with ID {}", savedOrder.getId());
+        CustomerOrder savedOrder = orderRepository.save(order);
+        log.info("✅ Order saved with ID {}", savedOrder.getId());
+        if(savedOrder != null){
+            log.info("Attempting to clear the cart.....");
+            CartResponse response = cartServiceClient.clearMyCartInternal(userId);
+            log.info("Cart cleared successfully and this is the response : "+ response);
+        }
 
-    eventPublisher.publishOrderCreatedAfterCommit(savedOrder);
-    log.info("📤 Order event registered");
+        eventPublisher.publishOrderCreatedAfterCommit(savedOrder);
+        log.info("📤 Order event registered");
 
         return orderMapper.toOrderResponse(savedOrder);
     }
 
     @Override
-    @CacheEvict(
-        value = {"orderById", "ordersByUser"},
-        allEntries = true
-    )
+    @CacheEvict(value = { "orderById", "ordersByUser" }, allEntries = true)
     @Transactional
     public OrderResponse processPaymentUpdate(PaymentUpdateDto dto) {
 
@@ -104,13 +105,9 @@ public class OrderServiceImpl implements OrderService {
                 && order.getOrderStatus().isFinal();
     }
 
-
     @Override
     @Transactional
-    @CacheEvict(
-        value = {"orderById", "ordersByUser"},
-        allEntries = true
-    )
+    @CacheEvict(value = { "orderById", "ordersByUser" }, allEntries = true)
     public OrderResponse cancelOrder(String orderId, String userId) {
 
         CustomerOrder order = orderRepository.findByIdAndUserId(orderId, userId)
@@ -119,8 +116,7 @@ public class OrderServiceImpl implements OrderService {
 
         List<OrderStatus> cancellableStatuses = List.of(
                 OrderStatus.PENDING_PAYMENT,
-                OrderStatus.PAYMENT_PROCESSING
-        );
+                OrderStatus.PAYMENT_PROCESSING);
 
         if (!cancellableStatuses.contains(order.getOrderStatus())) {
             throw new InvalidOrderStatusTransitionException(
@@ -138,23 +134,16 @@ public class OrderServiceImpl implements OrderService {
 
     @Override
     @Transactional(readOnly = true)
-    @Cacheable(
-        value = "orderById",
-        key = "#orderId"
-    )
+    @Cacheable(value = "orderById", key = "#orderId")
     public OrderResponse getOrderById(String orderId) {
         CustomerOrder order = orderRepository.findById(orderId)
                 .orElseThrow(() -> new ResourceNotFoundException("Order not found"));
         return orderMapper.toOrderResponse(order);
     }
 
-
     @Override
     @Transactional(readOnly = true)
-    @Cacheable(
-        value = "ordersByUser",
-        key = "#userId"
-    )
+    @Cacheable(value = "ordersByUser", key = "#userId")
     public List<OrderResponse> getOrdersByUserId(String userId) {
         return orderRepository.findByUserIdOrderByCreatedAtDesc(userId)
                 .stream()
