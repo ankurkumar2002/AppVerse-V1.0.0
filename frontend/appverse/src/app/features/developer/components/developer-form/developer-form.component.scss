@@ -15,7 +15,7 @@
 
   padding: 2rem;
 
-  color: #f9fafb;
+  color: #252a30;
 }
 
 
@@ -50,10 +50,10 @@
   border-radius: 14px;
 
   background:
-    rgba(124, 58, 237, 0.15);
+    rgba(40, 124, 121, 0.15);
 
   border:
-    1px solid rgba(124, 58, 237, 0.2);
+    1px solid rgba(40, 124, 121, 0.2);
 
   font-size: 1.4rem;
 }
@@ -66,7 +66,7 @@
 
   font-weight: 700;
 
-  color: #f9fafb;
+  color: #252a30;
 }
 
 
@@ -95,10 +95,10 @@
    ========================================================= */
 
 .card {
-  background: #1f2937;
+  background: #ffffff;
 
   border:
-    1px solid rgba(255, 255, 255, 0.07);
+    1px solid #e2e0da;
 
   border-radius: 18px;
 
@@ -117,7 +117,7 @@
   padding: 1.5rem 1.75rem;
 
   border-bottom:
-    1px solid rgba(255, 255, 255, 0.06);
+    1px solid #e2e0da;
 }
 
 
@@ -128,7 +128,7 @@
 
   font-weight: 600;
 
-  color: #f9fafb;
+  color: #252a30;
 }
 
 
@@ -184,12 +184,12 @@
 
   font-weight: 600;
 
-  color: #d1d5db;
+  color: #59616a;
 }
 
 
 .required {
-  color: #f87171;
+  color: #252a30;
 
   margin-left: 2px;
 }
@@ -209,14 +209,14 @@
 
   padding: 0.85rem 1rem;
 
-  background: #111827;
+  background: #ffffff;
 
   border:
-    1px solid rgba(255, 255, 255, 0.1);
+    1px solid #e2e0da;
 
   border-radius: 10px;
 
-  color: #f9fafb;
+  color: #252a30;
 
   font-size: 0.95rem;
 
@@ -250,7 +250,7 @@
 .form-group textarea:hover {
 
   border-color:
-    rgba(255, 255, 255, 0.18);
+    #e2e0da;
 }
 
 
@@ -262,13 +262,13 @@
 .form-group select:focus,
 .form-group textarea:focus {
 
-  border-color: #7c3aed;
+  border-color: #e2e0da;
 
-  background: #151e2e;
+  background: #ffffff;
 
   box-shadow:
     0 0 0 3px
-    rgba(124, 58, 237, 0.15);
+    rgba(40, 124, 121, 0.15);
 }
 
 
@@ -286,9 +286,9 @@
 
 .form-group select option {
 
-  background: #1f2937;
+  background: #ffffff;
 
-  color: #f9fafb;
+  color: #252a30;
 }
 
 
@@ -312,12 +312,12 @@
 
 .form-group input:disabled {
 
-  background: #151b27;
+  background: #ffffff;
 
   color: #9ca3af;
 
   border-color:
-    rgba(255, 255, 255, 0.06);
+    #e2e0da;
 
   cursor: not-allowed;
 
@@ -343,7 +343,7 @@
 
 .error-message {
 
-  color: #f87171;
+  color: #b4232d;
 
   font-size: 0.8rem;
 
@@ -359,7 +359,7 @@
 .form-group select.ng-invalid.ng-touched,
 .form-group textarea.ng-invalid.ng-touched {
 
-  border-color: #ef4444;
+  border-color: #dc3545;
 }
 
 
@@ -367,7 +367,7 @@
 .form-group select.ng-invalid.ng-touched:focus,
 .form-group textarea.ng-invalid.ng-touched:focus {
 
-  border-color: #ef4444;
+  border-color: #dc3545;
 
   box-shadow:
     0 0 0 3px
@@ -392,7 +392,7 @@
   padding: 1.25rem 1.75rem;
 
   border-top:
-    1px solid rgba(255, 255, 255, 0.06);
+    1px solid #e2e0da;
 }
 
 
@@ -437,13 +437,9 @@
   border-radius: 10px;
 
   background:
-    linear-gradient(
-      135deg,
-      #7c3aed,
-      #6d28d9
-    );
+    #287c79;
 
-  color: #ffffff;
+  color: #252a30;
 
   font-size: 0.9rem;
 
@@ -453,7 +449,7 @@
 
   box-shadow:
     0 5px 14px
-    rgba(124, 58, 237, 0.22);
+    rgba(40, 124, 121, 0.22);
 
   transition:
     transform 0.2s ease,
@@ -468,7 +464,7 @@
 
   box-shadow:
     0 8px 20px
-    rgba(124, 58, 237, 0.32);
+    rgba(40, 124, 121, 0.32);
 }
 
 
@@ -496,9 +492,9 @@
 
   border:
     2px solid
-    rgba(255, 255, 255, 0.35);
+    #e2e0da;
 
-  border-top-color: #ffffff;
+  border-top-color: #e2e0da;
 
   border-radius: 50%;
 

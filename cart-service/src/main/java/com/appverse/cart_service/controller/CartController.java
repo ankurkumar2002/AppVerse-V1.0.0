@@ -15,16 +15,14 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.*;
 
-
 @RestController
-@RequestMapping("/api/v1/carts") 
+@RequestMapping("/api/v1/carts")
 @RequiredArgsConstructor
 public class CartController {
 
     private static final Logger log = LoggerFactory.getLogger(CartController.class);
     private final CartService cartService;
 
-    
     @GetMapping("/mine")
     @PreAuthorize("hasRole('USER')")
     public ResponseEntity<CartResponse> getMyCart(@AuthenticationPrincipal Jwt jwt) {
@@ -34,7 +32,6 @@ public class CartController {
         return ResponseEntity.ok(cartResponse);
     }
 
- 
     @PostMapping("/mine/items")
     @PreAuthorize("hasRole('USER')")
     public ResponseEntity<CartResponse> addItemToMyCart(
@@ -46,7 +43,6 @@ public class CartController {
         CartResponse updatedCart = cartService.addItemTocart(userId, addItemRequest);
         return ResponseEntity.ok(updatedCart);
     }
-
 
     @PutMapping("/mine/items/{applicationId}")
     @PreAuthorize("hasRole('USER')")
@@ -61,7 +57,6 @@ public class CartController {
         return ResponseEntity.ok(updatedCart);
     }
 
-
     @DeleteMapping("/mine/items/{applicationId}")
     @PreAuthorize("hasRole('USER')")
     public ResponseEntity<CartResponse> removeItemFromMyCart(
@@ -73,7 +68,6 @@ public class CartController {
         return ResponseEntity.ok(updatedCart);
     }
 
-
     @DeleteMapping("/mine")
     @PreAuthorize("hasRole('USER')")
     public ResponseEntity<CartResponse> clearMyCart(@AuthenticationPrincipal Jwt jwt) {
@@ -83,12 +77,19 @@ public class CartController {
         return ResponseEntity.ok(clearedCart);
     }
 
-
     @GetMapping("/user/{userId}")
     @PreAuthorize("hasRole('ADMIN') or hasAuthority('SCOPE_read:carts:all')")
     public ResponseEntity<CartResponse> getCartByUserIdForAdmin(@PathVariable String userId) {
         log.info("Admin request to get cart for user ID: {}", userId);
         CartResponse cartResponse = cartService.getOrCreateCartByUserId(userId);
         return ResponseEntity.ok(cartResponse);
+    }
+
+    @DeleteMapping("/internal/clearcart/{userId}")
+    // @PreAuthorize("hasAuthority('SCOPE_internal')")
+    public ResponseEntity<CartResponse> clearMyCartInternal(@PathVariable String userId) {
+        log.info("Request to clear cart for user ID from internal endpoint: {}", userId);
+        CartResponse clearedCart = cartService.clearCart(userId);
+        return ResponseEntity.ok(clearedCart);
     }
 }

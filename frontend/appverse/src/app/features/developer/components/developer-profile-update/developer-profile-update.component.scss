@@ -30,16 +30,11 @@
     flex-shrink: 0;
     overflow: hidden;
 
-    background:
-      linear-gradient(145deg,
-        rgba(124, 92, 255, 0.18),
-        rgba(78, 145, 255, 0.08));
+    background: #eeede8;
 
-    border: 1px solid rgba(124, 92, 255, 0.45);
+    border: 1px solid #cfcdc5;
 
-    box-shadow:
-      0 8px 25px rgba(0, 0, 0, 0.25),
-      inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    box-shadow: none;
 
     img {
       width: 100%;
@@ -58,15 +53,12 @@
         font-weight: 700;
         letter-spacing: 0.02em;
         color: var(--app-text-primary);
-        background: linear-gradient(90deg, var(--app-text-primary), #9a8cff, #6aa9ff);
-        -webkit-background-clip: text;
-        background-clip: text;
-        -webkit-text-fill-color: transparent;
+        color: var(--app-text-primary);
       }
 
       .placeholder-icon {
         font-size: 2rem;
-        color: #8f96b3;
+        color: #59616a;
         /* visible on the dark gradient background */
       }
     }
@@ -96,7 +88,7 @@
   font-weight: 700;
   letter-spacing: 0.08em;
 
-  color: #6aa9ff;
+  color: #287c79;
 }
 
 
@@ -105,14 +97,7 @@
    ========================================================= */
 
 .gradient-text {
-  background: linear-gradient(90deg,
-      var(--app-text-primary),
-      #9a8cff,
-      #6aa9ff);
-
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: var(--app-text-primary);
 }
 
 
@@ -122,10 +107,7 @@
 
 .form-section {
   border: 1px solid var(--app-border);
-  background:
-    linear-gradient(145deg,
-      rgba(25, 29, 43, 0.96),
-      rgba(15, 17, 27, 0.98));
+  background: #ffffff;
 
   border-radius: 16px;
 
@@ -234,11 +216,11 @@
     resize: vertical;
     line-height: 1.55;
 
-    background: linear-gradient(145deg, #181c28, #151821) !important;
+    background: #ffffff !important;
     color: var(--app-text-primary) !important;
     font-family: inherit !important;
 
-    border: 1px solid rgba(255, 255, 255, 0.10) !important;
+    border: 1px solid #d8d5ce !important;
     border-radius: 10px !important;
 
     &::placeholder {
@@ -247,14 +229,14 @@
     }
 
     &:hover {
-      border-color: rgba(124, 92, 255, 0.35) !important;
+      border-color: rgba(40, 124, 121, 0.35) !important;
     }
 
     &:focus {
       border-color: var(--app-primary) !important;
       box-shadow:
-        0 0 0 1px rgba(124, 92, 255, 0.25),
-        0 0 18px rgba(124, 92, 255, 0.08) !important;
+        0 0 0 1px rgba(40, 124, 121, 0.25),
+        0 0 18px rgba(40, 124, 121, 0.08) !important;
       outline: none;
     }
   }
@@ -264,19 +246,15 @@
   .p-dropdown {
     width: 100%;
 
-    background:
-      linear-gradient(145deg,
-        #181c28,
-        #151821) !important;
+    background: #ffffff !important;
 
     color: var(--app-text-primary) !important;
 
-    border: 1px solid rgba(255, 255, 255, 0.10) !important;
+    border: 1px solid #d8d5ce !important;
 
     border-radius: 10px !important;
 
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.025) !important;
+    box-shadow: none !important;
 
     transition:
       border-color 0.2s ease,
@@ -299,15 +277,15 @@
     }
 
     &:hover {
-      border-color: rgba(124, 92, 255, 0.35) !important;
+      border-color: rgba(40, 124, 121, 0.35) !important;
     }
 
     &:enabled:focus {
       border-color: var(--app-primary) !important;
 
       box-shadow:
-        0 0 0 1px rgba(124, 92, 255, 0.25),
-        0 0 18px rgba(124, 92, 255, 0.08) !important;
+        0 0 0 1px rgba(40, 124, 121, 0.25),
+        0 0 18px rgba(40, 124, 121, 0.08) !important;
     }
   }
 
@@ -327,10 +305,7 @@
 
     line-height: 1.55;
 
-    background:
-      linear-gradient(145deg,
-        #181c28,
-        #151821) !important;
+    background: #ffffff !important;
 
     color: var(--app-text-primary) !important;
 
@@ -342,15 +317,15 @@
     }
 
     &:hover {
-      border-color: rgba(124, 92, 255, 0.35) !important;
+      border-color: rgba(40, 124, 121, 0.35) !important;
     }
 
     &:focus {
       border-color: var(--app-primary) !important;
 
       box-shadow:
-        0 0 0 1px rgba(124, 92, 255, 0.25),
-        0 0 18px rgba(124, 92, 255, 0.08) !important;
+        0 0 0 1px rgba(40, 124, 121, 0.25),
+        0 0 18px rgba(40, 124, 121, 0.08) !important;
 
       outline: none;
     }
@@ -367,23 +342,20 @@
     display: flex;
     align-items: center;
 
-    background:
-      linear-gradient(145deg,
-        #181c28,
-        #151821) !important;
+    background: #ffffff !important;
 
-    border: 1px solid rgba(255, 255, 255, 0.10) !important;
+    border: 1px solid #d8d5ce !important;
 
     &:hover {
-      border-color: rgba(124, 92, 255, 0.35) !important;
+      border-color: rgba(40, 124, 121, 0.35) !important;
     }
 
     &.p-focus {
       border-color: var(--app-primary) !important;
 
       box-shadow:
-        0 0 0 1px rgba(124, 92, 255, 0.25),
-        0 0 18px rgba(124, 92, 255, 0.08) !important;
+        0 0 0 1px rgba(40, 124, 121, 0.25),
+        0 0 18px rgba(40, 124, 121, 0.08) !important;
     }
 
     .p-dropdown-label {
@@ -418,13 +390,11 @@
 
   .p-button {
     background:
-      linear-gradient(135deg,
-        var(--app-primary),
-        #6850df) !important;
+      #287c79;
 
     border: none !important;
 
-    color: #ffffff !important;
+    color: #252a30 !important;
 
     border-radius: 9px !important;
 
@@ -433,7 +403,7 @@
     padding: 0.7rem 1.2rem;
 
     box-shadow:
-      0 6px 18px rgba(124, 92, 255, 0.22);
+      0 6px 18px rgba(40, 124, 121, 0.22);
 
     transition:
       transform 0.2s ease,
@@ -446,7 +416,7 @@
       transform: translateY(-1px);
 
       box-shadow:
-        0 8px 22px rgba(124, 92, 255, 0.30);
+        0 8px 22px rgba(40, 124, 121, 0.30);
     }
 
     &:disabled {
@@ -462,9 +432,7 @@
 
   .p-toast .p-toast-message {
     background:
-      linear-gradient(145deg,
-        #1b2030,
-        #151923) !important;
+      #ffffff;
 
     border: 1px solid var(--app-border) !important;
 
@@ -488,7 +456,7 @@
     }
 
     &.p-toast-message-warn {
-      border-left-color: #f59e0b !important;
+      border-left-color: #e2e0da !important;
     }
 
     &.p-toast-message-error {

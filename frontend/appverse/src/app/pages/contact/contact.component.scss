@@ -1,0 +1,942 @@
+// ============================================================
+// APPVERSE USER LAYOUT
+// ============================================================
+
+// ------------------------------------------------------------
+// Dimensions
+// ------------------------------------------------------------
+
+$sidenav-width: 270px;
+$sidenav-collapsed-width: 82px;
+$toolbar-height: 72px;
+
+$transition: 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+
+
+// ============================================================
+// THEME
+// ============================================================
+
+:host {
+
+  /* Stage 1 theme: plain light palette with solid, muted blue accents. */
+  --app-bg: #f4f3ef;
+  --app-bg-secondary: #f1f2f3;
+
+  --sidebar-bg: #ffffff;
+  --toolbar-bg: #ffffff;
+
+  --card-bg: #ffffff;
+
+  --border: #e2e0da;
+
+  --text-primary: #252a30;
+  --text-secondary: #4b535b;
+  --text-muted: #62686e;
+
+  --purple: #287c79;
+  --purple-light: #216764;
+  --purple-dark: #1b5553;
+
+  --hover-bg: #e8f3f0;
+
+  --active-bg: #cfe9e5;
+
+  --shadow:
+    0 12px 35px rgba(0, 0, 0, 0.25);
+}
+
+
+// ============================================================
+// MAIN CONTAINER
+// ============================================================
+
+.layout-container {
+
+  width: 100%;
+
+  height: 100vh;
+
+  background: var(--app-bg);
+
+  color: var(--text-primary);
+
+  overflow: hidden;
+
+}
+
+
+// ============================================================
+// SIDENAV CONTENT POSITION
+// ============================================================
+
+:host ::ng-deep .mat-drawer-content {
+
+  margin-left: #{$sidenav-width} !important;
+
+  transition:
+    margin-left $transition !important;
+
+}
+
+
+.sidenav-collapsed {
+
+  ::ng-deep .mat-drawer-content {
+
+    margin-left: #{$sidenav-collapsed-width} !important;
+
+  }
+
+}
+
+
+// ============================================================
+// SIDEBAR
+// ============================================================
+
+.layout-sidenav {
+
+  background: var(--sidebar-bg) !important;
+
+  border-right: 1px solid var(--border) !important;
+
+  color: var(--text-primary);
+
+  display: flex;
+
+  flex-direction: column;
+
+  overflow: hidden;
+
+  transition:
+    width $transition,
+    min-width $transition,
+    max-width $transition;
+
+  box-shadow:
+    8px 0 30px rgba(0, 0, 0, 0.08);
+
+}
+
+
+// ============================================================
+// COLLAPSED SIDEBAR
+// ============================================================
+
+.sidenav-collapsed {
+
+  // ----------------------------------------------------------
+  // Hide text
+  // ----------------------------------------------------------
+
+  .item-text,
+  .section-title,
+  .profile-info {
+
+    opacity: 0;
+
+    width: 0;
+
+    max-width: 0;
+
+    overflow: hidden;
+
+    visibility: hidden;
+
+  }
+
+
+  // ----------------------------------------------------------
+  // Header
+  // ----------------------------------------------------------
+
+  .brand-container {
+
+    justify-content: center;
+
+  }
+
+
+  .brand-logo {
+
+    width: 42px;
+
+    max-width: 42px;
+
+  }
+
+
+  // ----------------------------------------------------------
+  // Navigation
+  // ----------------------------------------------------------
+
+  .custom-list-item {
+
+    justify-content: center;
+
+    padding: 0;
+
+    margin: 3px 12px;
+
+  }
+
+
+  .item-icon {
+
+    margin: 0;
+
+  }
+
+
+  // ----------------------------------------------------------
+  // Active state
+  // ----------------------------------------------------------
+
+  .custom-list-item.active-link::before {
+
+    display: none;
+
+  }
+
+
+  .custom-list-item.active-link {
+
+    background: var(--active-bg);
+
+    border-radius: 10px;
+
+  }
+
+
+  // ----------------------------------------------------------
+  // Profile
+  // ----------------------------------------------------------
+
+  .profile-section {
+
+    justify-content: center;
+
+    padding-left: 0;
+
+    padding-right: 0;
+
+  }
+
+}
+
+
+// ============================================================
+// SIDEBAR HEADER
+// ============================================================
+
+.sidenav-header {
+
+  height: $toolbar-height;
+
+  min-height: $toolbar-height;
+
+  padding: 0 24px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: flex-start;
+
+  background: var(--sidebar-bg);
+
+  border-bottom: 1px solid var(--border);
+
+  box-sizing: border-box;
+
+  flex-shrink: 0;
+
+}
+
+
+// ============================================================
+// LOGO
+// ============================================================
+
+.brand-container {
+
+  height: 100%;
+
+  width: 100%;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: flex-start;
+
+  overflow: hidden;
+
+}
+
+
+// ------------------------------------------------------------
+// AppVerse logo
+// ------------------------------------------------------------
+
+.brand-logo {
+
+  display: block;
+
+  width: 190px;
+
+  height: 55px;
+
+  min-width: 190px;
+
+  object-fit: contain;
+
+  object-position: left center;
+
+  transition:
+    width $transition,
+    min-width $transition,
+    opacity $transition;
+
+}
+
+
+// ============================================================
+// NAVIGATION
+// ============================================================
+
+.navigation-list {
+
+  flex: 1;
+
+  padding: 18px 10px 12px;
+
+  overflow-y: auto;
+
+  overflow-x: hidden;
+
+  box-sizing: border-box;
+
+}
+
+
+// Remove Material default list backgrounds
+
+.navigation-list .mat-mdc-list-item {
+
+  background: transparent !important;
+
+}
+
+
+// ============================================================
+// NAVIGATION SECTION
+// ============================================================
+
+.nav-section {
+
+  padding-bottom: 14px;
+
+  margin-bottom: 12px;
+
+  border-bottom: 1px solid var(--border);
+
+}
+
+
+.nav-section:last-child {
+
+  border-bottom: none;
+
+}
+
+
+// ============================================================
+// SECTION TITLE
+// ============================================================
+
+.section-title {
+
+  height: 34px;
+
+  display: flex;
+
+  align-items: center;
+
+  padding-left: 18px;
+
+  color: var(--text-muted);
+
+  font-size: 12px;
+
+  font-weight: 600;
+
+  letter-spacing: 1.5px;
+
+  text-transform: uppercase;
+
+  white-space: nowrap;
+
+  transition:
+    opacity $transition,
+    width $transition;
+
+}
+
+
+// ============================================================
+// NAV ITEM
+// ============================================================
+
+.custom-list-item {
+
+  position: relative;
+
+  display: flex;
+
+  align-items: center;
+
+  width: 100%;
+
+  height: 48px;
+
+  min-height: 48px;
+
+  margin: 3px 0;
+
+  padding: 0 16px;
+
+  box-sizing: border-box;
+
+  border-radius: 10px;
+
+  color: var(--text-secondary);
+
+  text-decoration: none;
+
+  cursor: pointer;
+
+  white-space: nowrap;
+
+  overflow: hidden;
+
+  transition:
+    background $transition,
+    color $transition,
+    transform 0.15s ease,
+    margin $transition,
+    padding $transition,
+    justify-content $transition;
+
+}
+
+
+// ============================================================
+// NAV ICON
+// ============================================================
+
+.item-icon {
+
+  width: 22px;
+
+  height: 22px;
+
+  min-width: 22px;
+
+  margin-right: 18px;
+
+  color: #9295a7;
+
+  font-size: 23px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  transition:
+    color 0.2s ease;
+
+}
+
+
+// ============================================================
+// NAV TEXT
+// ============================================================
+
+.item-text {
+
+  font-size: 16px;
+
+  font-weight: 400;
+
+  line-height: 1;
+
+  color: inherit;
+
+  transition:
+    opacity $transition,
+    width $transition,
+    max-width $transition;
+
+}
+
+
+// ============================================================
+// HOVER
+// ============================================================
+
+.custom-list-item:hover {
+
+  background: var(--hover-bg);
+
+  color: var(--text-primary);
+
+}
+
+
+.custom-list-item:hover .item-icon {
+
+  color: var(--purple-light);
+
+}
+
+
+// ============================================================
+// ACTIVE
+// ============================================================
+
+.custom-list-item.active-link {
+
+  background: var(--active-bg);
+
+  color: #1b5553;
+
+  font-weight: 600;
+
+}
+
+
+.custom-list-item.active-link::before {
+
+  display: none;
+
+}
+
+
+.custom-list-item.active-link .item-icon {
+
+  color: #216764;
+
+}
+
+
+// ============================================================
+// USER PROFILE SECTION
+// ============================================================
+
+.profile-section {
+
+  min-height: 86px;
+
+  padding: 16px;
+
+  box-sizing: border-box;
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 12px;
+
+  background: #ffffff;
+
+  border-top: 1px solid var(--border);
+
+  flex-shrink: 0;
+
+  overflow: hidden;
+
+  white-space: nowrap;
+
+  transition:
+    padding $transition;
+
+}
+
+
+// ============================================================
+// USER PROFILE ICON
+// ============================================================
+
+.profile-pic {
+
+  width: 42px;
+
+  height: 42px;
+
+  min-width: 42px;
+
+  border-radius: 50%;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  color: white;
+
+  background:
+    #287c79;
+
+  font-size: 19px;
+
+}
+
+
+.profile-pic mat-icon {
+
+  font-size: 24px;
+
+  width: 22px;
+
+  height: 22px;
+
+}
+
+
+// ============================================================
+// PROFILE INFORMATION
+// ============================================================
+
+.profile-info {
+
+  display: flex;
+
+  flex-direction: column;
+
+  min-width: 0;
+
+  overflow: hidden;
+
+  transition:
+    opacity $transition,
+    width $transition;
+
+}
+
+
+.profile-name {
+
+  color: var(--text-primary);
+
+  font-size: 15px;
+
+  font-weight: 600;
+
+  line-height: 1.4;
+
+}
+
+
+.profile-email {
+
+  color: var(--text-muted);
+
+  font-size: 12px;
+
+  line-height: 1.5;
+
+  overflow: hidden;
+
+  text-overflow: ellipsis;
+
+  white-space: nowrap;
+
+}
+
+
+// ============================================================
+// MAIN CONTENT
+// ============================================================
+
+.layout-content {
+
+  height: 100vh;
+
+  background: var(--app-bg);
+
+  color: var(--text-primary);
+
+  overflow: hidden;
+
+}
+
+
+// ============================================================
+// TOP TOOLBAR
+// ============================================================
+
+.layout-toolbar {
+
+  height: $toolbar-height !important;
+
+  min-height: $toolbar-height !important;
+
+  padding: 0 24px;
+
+  box-sizing: border-box;
+
+  display: flex;
+
+  align-items: center;
+
+  background: var(--toolbar-bg) !important;
+
+  border-bottom: 1px solid var(--border);
+
+  color: var(--text-primary);
+
+}
+
+
+// ============================================================
+// MENU BUTTON
+// ============================================================
+
+.menu-button {
+
+  width: 42px;
+
+  height: 42px;
+
+  margin-right: 14px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  color: var(--text-secondary);
+
+  border-radius: 9px;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+
+}
+
+
+.menu-button:hover {
+
+  background: var(--hover-bg);
+
+  color: var(--purple-light);
+
+}
+
+
+.menu-button mat-icon {
+
+  font-size: 25px;
+
+}
+
+
+// ============================================================
+// TOOLBAR HEADING
+// ============================================================
+
+.toolbar-heading {
+
+  display: flex;
+
+  flex-direction: column;
+
+  justify-content: center;
+
+  gap: 2px;
+
+}
+
+
+.toolbar-title {
+
+  font-size: 17px;
+
+  line-height: 1.2;
+
+  font-weight: 600;
+
+  color: var(--text-primary);
+
+}
+
+
+.toolbar-subtitle {
+
+  font-size: 12px;
+
+  line-height: 1.2;
+
+  color: var(--text-muted);
+
+}
+
+
+// ============================================================
+// SPACER
+// ============================================================
+
+.spacer {
+
+  flex: 1 1 auto;
+
+}
+
+
+// ============================================================
+// LOGOUT BUTTON
+// ============================================================
+
+.logout-button {
+
+  height: 40px;
+
+  padding: 0 14px;
+
+  color: var(--text-secondary) !important;
+
+  border-radius: 8px;
+
+  font-size: 14px;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+
+}
+
+
+.logout-button:hover {
+
+  background: var(--hover-bg);
+
+  color: var(--text-primary) !important;
+
+}
+
+
+.logout-button mat-icon {
+
+  margin-right: 5px;
+
+  font-size: 21px;
+
+}
+
+
+// ============================================================
+// PAGE CONTENT
+// ============================================================
+
+.main-content {
+
+  height: calc(100vh - #{$toolbar-height});
+
+  box-sizing: border-box;
+
+  padding: 28px;
+
+  overflow-y: auto;
+
+  overflow-x: hidden;
+
+  background: var(--app-bg);
+
+}
+
+
+// ============================================================
+// SCROLLBAR
+// ============================================================
+
+.navigation-list::-webkit-scrollbar,
+.main-content::-webkit-scrollbar {
+
+  width: 6px;
+
+}
+
+
+.navigation-list::-webkit-scrollbar-track,
+.main-content::-webkit-scrollbar-track {
+
+  background: transparent;
+
+}
+
+
+.navigation-list::-webkit-scrollbar-thumb,
+.main-content::-webkit-scrollbar-thumb {
+
+  background: #d1d0ca;
+
+  border-radius: 10px;
+
+}
+
+
+.navigation-list::-webkit-scrollbar-thumb:hover,
+.main-content::-webkit-scrollbar-thumb:hover {
+
+  background: #eeede8;
+
+}
+
+
+// ============================================================
+// RESPONSIVE
+// ============================================================
+
+@media (max-width: 900px) {
+
+  .main-content {
+
+    padding: 20px;
+
+  }
+
+  .logout-button span {
+
+    display: none;
+
+  }
+
+}
+
+
+@media (max-width: 650px) {
+
+  .logout-button {
+
+    width: 40px;
+
+    padding: 0;
+
+    min-width: 40px;
+
+  }
+
+  .logout-button mat-icon {
+
+    margin: 0;
+
+  }
+
+}

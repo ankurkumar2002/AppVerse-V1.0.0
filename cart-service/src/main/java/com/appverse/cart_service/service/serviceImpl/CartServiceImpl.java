@@ -271,7 +271,7 @@ public class CartServiceImpl implements CartService {
         }
 
         @Override
-        @CacheEvict(value = "cartByUser", key = "#userId")
+        // @CacheEvict(value = "cartByUser", key = "#userId")
         @Transactional
         public CartResponse clearCart(String userId) {
                 log.info("User {} clearing their cart.", userId);
