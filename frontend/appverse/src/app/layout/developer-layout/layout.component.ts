@@ -74,9 +74,7 @@ export class LayoutComponent implements OnInit, OnDestroy {
     });
   }
 
-  private getDeterministicGradient(seed: string): string {
-    const colors = ['#FF6B6B', '#4ECDC4', '#45B7D1', '#FFA07A', '#9A86E4', '#5A7E9A'];
-    const hash = seed.split('').reduce((a, c) => a + c.charCodeAt(0), 0);
-    return `linear-gradient(135deg, ${colors[hash % colors.length]} 0%, ${colors[(hash + 1) % colors.length]} 100%)`;
+  private getDeterministicGradient(_seed: string): string {
+    return '#287c79';
   }
 }

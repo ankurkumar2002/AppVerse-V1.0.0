@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 80 80" role="img" aria-labelledby="title">
+  <title id="title">AppVerse</title>
+  <g fill="none" stroke="#287c79" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M40 9 70 64H10L40 9Z"/>
+    <path d="m28 47 12-22 12 22"/>
+    <path d="M22 57h36"/>
+  </g>
+</svg>

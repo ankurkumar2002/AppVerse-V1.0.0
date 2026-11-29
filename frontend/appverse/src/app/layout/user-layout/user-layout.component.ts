@@ -71,7 +71,7 @@ export class UserLayoutComponent implements OnInit {
   // ============================================================
 
   profileGradient =
-    'linear-gradient(135deg, #8b5cf6, #6d3fe8)';
+    '#287c79';
 
 
   // ============================================================

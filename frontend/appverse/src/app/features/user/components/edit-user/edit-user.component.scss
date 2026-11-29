@@ -18,7 +18,7 @@
      * UserLayout already provides the main page background.
      */
     background: transparent;
-    color: #f9fafb;
+    color: #252a30;
 }
 
 
@@ -34,7 +34,7 @@
         margin: 0;
         font-size: 2rem;
         font-weight: 700;
-        color: #f9fafb;
+        color: #252a30;
     }
 
     p {
@@ -64,9 +64,9 @@
     width: 100%;
     box-sizing: border-box;
 
-    background: #1f2937;
+    background: #ffffff;
 
-    border: 1px solid rgba(255, 255, 255, 0.07);
+    border: 1px solid #e2e0da;
 
     border-radius: 18px;
 
@@ -87,13 +87,13 @@
 
     padding: 1.75rem;
 
-    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    border-bottom: 1px solid #e2e0da;
 
     h2 {
         margin: 0;
         font-size: 1.25rem;
         font-weight: 600;
-        color: #f9fafb;
+        color: #252a30;
     }
 
     p {
@@ -120,7 +120,7 @@
 
     border-radius: 12px;
 
-    background: rgba(124, 58, 237, 0.15);
+    background: rgba(40, 124, 121, 0.15);
 
     font-size: 1.4rem;
 }
@@ -166,7 +166,7 @@
 .form-group label {
     font-size: 0.9rem;
     font-weight: 600;
-    color: #d1d5db;
+    color: #59616a;
 }
 
 
@@ -180,13 +180,13 @@
 
     padding: 0.85rem 1rem;
 
-    background: #111827;
+    background: #ffffff;
 
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    border: 1px solid #e2e0da;
 
     border-radius: 10px;
 
-    color: #f9fafb;
+    color: #252a30;
 
     font-size: 0.95rem;
 
@@ -205,17 +205,17 @@
 
 
 .form-group input:hover {
-    border-color: rgba(255, 255, 255, 0.18);
+    border-color: #e2e0da;
 }
 
 
 .form-group input:focus {
-    border-color: #7c3aed;
+    border-color: #e2e0da;
 
-    background: #151e2e;
+    background: #ffffff;
 
     box-shadow:
-        0 0 0 3px rgba(124, 58, 237, 0.15);
+        0 0 0 3px rgba(40, 124, 121, 0.15);
 }
 
 
@@ -224,7 +224,7 @@
    ========================================================= */
 
 .error-message {
-    color: #f87171;
+    color: #b4232d;
     font-size: 0.8rem;
 }
 
@@ -242,7 +242,7 @@
 
     padding: 1.5rem 2rem;
 
-    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    border-top: 1px solid #e2e0da;
 }
 
 
@@ -275,14 +275,14 @@
    ========================================================= */
 
 .cancel-btn {
-    background: rgba(255, 255, 255, 0.07);
+    background: #f8f7f4;
 
-    color: #d1d5db;
+    color: #59616a;
 }
 
 
 .cancel-btn:hover {
-    background: rgba(255, 255, 255, 0.12);
+    background: #f8f7f4;
 }
 
 
@@ -291,16 +291,12 @@
    ========================================================= */
 
 .save-btn {
-    background: linear-gradient(
-        135deg,
-        #7c3aed,
-        #6d28d9
-    );
+    background: #287c79;
 
     color: white;
 
     box-shadow:
-        0 6px 15px rgba(124, 58, 237, 0.25);
+        0 6px 15px rgba(40, 124, 121, 0.25);
 }
 
 
@@ -308,7 +304,7 @@
     transform: translateY(-2px);
 
     box-shadow:
-        0 8px 20px rgba(124, 58, 237, 0.35);
+        0 8px 20px rgba(40, 124, 121, 0.35);
 }
 
 
@@ -330,7 +326,7 @@
 
     margin-right: 0.5rem;
 
-    border: 2px solid rgba(255, 255, 255, 0.35);
+    border: 2px solid #e2e0da;
 
     border-top-color: white;
 
