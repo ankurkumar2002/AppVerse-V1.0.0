@@ -36,50 +36,44 @@ public class OrderFactory {
         CustomerOrder order = CustomerOrder.builder()
                 .id(UUID.randomUUID().toString())
                 .userId(userId)
-                .orderStatus(OrderStatus.PENDING_PAYMENT)
                 .build();
 
-        for (CreateOrderItemRequest itemReq : request.items()) {
+        boolean allItemsFree = true;
 
-            log.info("➡️ Processing order item | appId={} | qty={} | type={}",
-                    itemReq.applicationId(),
-                    itemReq.quantity(),
-                    itemReq.itemType());
+        for(CreateOrderItemRequest itemReq : request.items()){
+                AppDetails app = fetchApp(itemReq.applicationId());
+                if(!app.isFree()) {
+                   allItemsFree = false;             
+                }
 
-            AppDetails app = fetchApp(itemReq.applicationId());
+                OrderItemType itemType = convert(itemReq.itemType());
 
-            log.info("✅ App fetched | id={} | name={} | price={} | free={}",
-                    app.id(), app.name(), app.price(), app.isFree());
+                BigDecimal unitPrice = app.isFree() ? BigDecimal.ZERO : app.price();
+                BigDecimal totalPrice = unitPrice.multiply(BigDecimal.valueOf(itemReq.quantity()));
 
-            OrderItemType itemType = convert(itemReq.itemType());
-
-            BigDecimal unitPrice = app.isFree() ? BigDecimal.ZERO : app.price();
-            BigDecimal totalPrice = unitPrice.multiply(BigDecimal.valueOf(itemReq.quantity()));
-
-            OrderItem item = OrderItem.builder()
-                    .id(UUID.randomUUID().toString())
-                    .applicationId(app.id())
-                    .applicationName(app.name())
-                    .unitPrice(unitPrice)
-                    .quantity(itemReq.quantity())
-                    .totalPrice(totalPrice) 
-                    .currency(app.currency())
-                    .itemType(convert(itemReq.itemType()))
-                    .fulfillmentStatus(FulfillmentStatus.PENDING)
-                    .build();
-
-            order.addItem(item);
-
-            log.info("🧾 Item added | appId={} | itemType={} | unitPrice={}",
-                    app.id(), itemType, item.getUnitPrice());
+                OrderItem item = OrderItem.builder()
+                                .id(UUID.randomUUID().toString())
+                                .applicationId(app.id())
+                                .applicationName(app.name())
+                                .unitPrice(unitPrice)
+                                .quantity(itemReq.quantity())
+                                .totalPrice(totalPrice)
+                                .currency(app.currency())
+                                .itemType(itemType)
+                                .fulfillmentStatus(FulfillmentStatus.PENDING)
+                                .build();
+                
+                order.addItem(item);
         }
 
         order.calculateTotals();
 
-        log.info("💰 Order totals calculated | orderId={} | totalAmount={}",
-                order.getId());
 
-        log.info("✅ OrderFactory.create completed | orderId={}", order.getId());
+        if(allItemsFree || order.getOrderTotal().compareTo(BigDecimal.ZERO) == 0){
+                order.setOrderStatus(OrderStatus.COMPLETED);
+        }else{
+                order.setOrderStatus(OrderStatus.PENDING_PAYMENT);
+        }
 
         return order;
     }

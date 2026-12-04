@@ -52,10 +52,10 @@ public class OrderServiceImpl implements OrderService {
 
         CustomerOrder savedOrder = orderRepository.save(order);
         log.info("✅ Order saved with ID {}", savedOrder.getId());
-        if(savedOrder != null){
+        if (savedOrder != null) {
             log.info("Attempting to clear the cart.....");
             CartResponse response = cartServiceClient.clearMyCartInternal(userId);
-            log.info("Cart cleared successfully and this is the response : "+ response);
+            log.info("Cart cleared successfully and this is the response : " + response);
         }
 
         eventPublisher.publishOrderCreatedAfterCommit(savedOrder);
