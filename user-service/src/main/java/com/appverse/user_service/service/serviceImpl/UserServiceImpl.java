@@ -5,6 +5,7 @@ import com.appverse.user_service.dto.AssignRoleRequest;
 import com.appverse.user_service.dto.IdentityUserResponse;
 import com.appverse.user_service.dto.KeycloakUpdateRequest;
 import com.appverse.user_service.dto.MessageResponse;
+import com.appverse.user_service.dto.MessageResponseDTO;
 import com.appverse.user_service.dto.UpdatePasswordRequest;
 import com.appverse.user_service.dto.UpdateUserProfileRequest;
 import com.appverse.user_service.dto.UserRequest;
@@ -203,7 +204,7 @@ public class UserServiceImpl implements UserService {
     public MessageResponse updatePassword(UpdatePasswordRequest request) {
         String keycloakUserId = currentUserProvider.getCurrentUser().id();
 
-        ResponseEntity<Void> response = identityClient.updatePassword(keycloakUserId, request);
+        ResponseEntity<MessageResponseDTO> response = identityClient.updatePassword(keycloakUserId, request);
 
         if (response.getStatusCode().is2xxSuccessful()) {
             return new MessageResponse("Password Updation Successfull! ", keycloakUserId);

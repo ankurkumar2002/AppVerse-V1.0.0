@@ -10,7 +10,9 @@ import com.appverse.developer_service.dto.DeveloperResponse;
 import com.appverse.developer_service.dto.IdentityUserResponse;
 import com.appverse.developer_service.dto.KeycloakUserUpdateRequest;
 import com.appverse.developer_service.dto.MessageResponse;
+import com.appverse.developer_service.dto.MessageResponseDTO;
 import com.appverse.developer_service.dto.UpdatePasswordRequest;
+import com.appverse.developer_service.dto.MessageResponseDTO;
 import com.appverse.developer_service.enums.DeveloperStatus;
 import com.appverse.developer_service.enums.Role;
 import com.appverse.developer_service.event.payload.*;
@@ -287,7 +289,7 @@ public class DeveloperServiceImpl implements DeveloperService {
 
     public MessageResponse updatePassword(UpdatePasswordRequest request) {
         String keycloakUserId = currentUserProvider.getCurrentUser().id();
-        ResponseEntity<Void> response = identityClient.updatePassword(keycloakUserId, request);
+        ResponseEntity<MessageResponseDTO> response = identityClient.updatePassword(keycloakUserId, request);
 
         if (response.getStatusCode().is2xxSuccessful()) {
             return new MessageResponse("Password updated Successfully!", keycloakUserId);
