@@ -4,6 +4,7 @@ import com.appverse.identity_service.dto.AssignRoleRequest;
 import com.appverse.identity_service.dto.IdentityUserResponse;
 import com.appverse.identity_service.dto.UpdateIdentityRequest;
 import com.appverse.identity_service.dto.UpdatePasswordRequest;
+import com.appverse.identity_service.dto.MessageResponseDTO;
 import com.appverse.identity_service.service.IdentityService;
 
 import lombok.extern.slf4j.Slf4j;
@@ -64,7 +65,7 @@ public class IdentityController {
 
     @PutMapping("/me/password/{keycloakUserId}")
     @PreAuthorize("hasAuthority('SCOPE_internal')")
-    public ResponseEntity<Void> updatePassword(@PathVariable String keycloakUserId,
+    public ResponseEntity<MessageResponseDTO> updatePassword(@PathVariable("keycloakUserId") String keycloakUserId,
             @RequestBody UpdatePasswordRequest request) {
         identityService.updatePassword(keycloakUserId, request);
         return ResponseEntity.noContent().build();

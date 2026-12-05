@@ -13,6 +13,7 @@ import com.appverse.developer_service.dto.AssignRoleRequest;
 import com.appverse.developer_service.dto.IdentityUserResponse;
 import com.appverse.developer_service.dto.KeycloakUserUpdateRequest;
 import com.appverse.developer_service.dto.UpdatePasswordRequest;
+import com.appverse.developer_service.dto.MessageResponseDTO;
 
 @FeignClient(name = "identity-service", url = "${services.identity-service.url}", configuration = FeignServiceAuthInterceptor.class)
 public interface IdentityClient {
@@ -26,7 +27,7 @@ public interface IdentityClient {
     void disableUser(@PathVariable("keycloakUserId") String userId);
 
     @PutMapping("/api/identity/users/me/password/{keycloakUserId}")
-    ResponseEntity<Void> updatePassword(@PathVariable("keycloakUserId") String keycloakUserId, @RequestBody UpdatePasswordRequest request);
+    ResponseEntity<MessageResponseDTO> updatePassword(@PathVariable("keycloakUserId") String keycloakUserId, @RequestBody UpdatePasswordRequest request);
 
     @PutMapping("/api/identity/users/{keycloakUserId}/update")
     IdentityUserResponse updateUser(@PathVariable("keycloakUserId") String keycloakUserId, @RequestBody KeycloakUserUpdateRequest request);
