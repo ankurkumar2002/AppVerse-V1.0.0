@@ -68,7 +68,7 @@ public class IdentityController {
     public ResponseEntity<MessageResponseDTO> updatePassword(@PathVariable("keycloakUserId") String keycloakUserId,
             @RequestBody UpdatePasswordRequest request) {
         identityService.updatePassword(keycloakUserId, request);
-        return ResponseEntity.noContent().build();
+        return ResponseEntity.ok(new MessageResponseDTO("Password Updated Successfully!", keycloakUserId));
     }
 
 }
