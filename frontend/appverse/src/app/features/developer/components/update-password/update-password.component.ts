@@ -31,7 +31,7 @@ export class UpdatePasswordComponent {
     private fb: FormBuilder,
     private notificationService: NotificationService,
     private developerService: DeveloperService
-  ) {}
+  ) { }
 
 
   ngOnInit(): void {
@@ -69,6 +69,11 @@ export class UpdatePasswordComponent {
       return;
     }
 
+    const isConfirmed = window.confirm('Are you sure you want to change your password? Please make sure you remember your new password.');
+
+    if (!isConfirmed) {
+      return;
+    }
 
     const payload = this.passwordForm.value;
 
@@ -83,18 +88,11 @@ export class UpdatePasswordComponent {
         next: response => {
 
           this.notificationService.success(
-            response.str
+            response?.message ?? 'Password updated successfully! Please log in again.'
           );
-
-          /*
-           * Clear the form after successful
-           * password update.
-           */
-
           this.passwordForm.reset();
 
         },
-
 
         error: error => {
 
