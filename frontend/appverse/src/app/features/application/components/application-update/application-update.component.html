@@ -176,14 +176,14 @@
             <div class="info-item">
               <span class="info-label">Monetization</span>
               <span class="info-value">
-                {{ originalApplicationData?.monetizationType || 'Not specified' }}
+                {{ originalApplicationData.monetizationType || 'Not specified' }}
               </span>
             </div>
 
             <div class="info-item">
               <span class="info-label">Price</span>
               <span class="info-value">
-                {{ originalApplicationData?.price || '0' }}
+                {{ originalApplicationData.price || '0' }}
               </span>
             </div>
 
@@ -191,16 +191,16 @@
               <span class="info-label">Free Application</span>
               <span
                 class="status-pill"
-                [class.free]="originalApplicationData?.isFree"
-                [class.paid]="!originalApplicationData?.isFree">
-                {{ originalApplicationData?.isFree ? 'Yes' : 'No' }}
+                [class.free]="originalApplicationData.isFree"
+                [class.paid]="!originalApplicationData.isFree">
+                {{ originalApplicationData.isFree ? 'Yes' : 'No' }}
               </span>
             </div>
 
             <div class="info-item">
               <span class="info-label">Developer ID</span>
               <span class="info-value developer-id">
-                {{ originalApplicationData?.developerId || 'Not available' }}
+                {{ originalApplicationData.developerId || 'Not available' }}
               </span>
             </div>
 
@@ -312,7 +312,7 @@
                 </div>
 
                 <span class="media-badge">
-                  {{ selectedScreenshots.length || originalApplicationData?.screenshots?.length || 0 }}
+                  {{ selectedScreenshots.length || originalApplicationData.screenshots.length || 0 }}
                   images
                 </span>
               </div>
@@ -492,34 +492,34 @@
           <div class="summary-content">
 
             <div class="summary-name">
-              {{ originalApplicationData?.name }}
+              {{ originalApplicationData.name }}
             </div>
 
             <div class="summary-row">
               <span>Version</span>
               <strong>
-                {{ originalApplicationData?.version || '—' }}
+                {{ originalApplicationData.version || '—' }}
               </strong>
             </div>
 
             <div class="summary-row">
               <span>Type</span>
               <strong>
-                {{ originalApplicationData?.monetizationType || '—' }}
+                {{ originalApplicationData.monetizationType || '—' }}
               </strong>
             </div>
 
             <div class="summary-row">
               <span>Price</span>
               <strong>
-                {{ originalApplicationData?.price || '0' }}
+                {{ originalApplicationData.price || '0' }}
               </strong>
             </div>
 
             <div class="summary-row">
               <span>Screenshots</span>
               <strong>
-                {{ originalApplicationData?.screenshots?.length || 0 }}
+                {{ originalApplicationData.screenshots.length || 0 }}
               </strong>
             </div>
 

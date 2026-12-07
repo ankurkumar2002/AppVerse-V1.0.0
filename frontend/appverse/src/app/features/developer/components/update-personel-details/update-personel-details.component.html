@@ -1,173 +1,52 @@
-<div class="edit-profile-page">
+<main class="edit-profile-page">
+  <header class="page-header">
+    <span class="page-eyebrow">DEVELOPER ACCOUNT</span>
+    <h1>Edit personal details</h1>
+    <p>Keep your contact information up to date.</p>
+  </header>
 
-  <!-- PAGE HEADER -->
-  <div class="page-header">
-
-    <h1>Edit Personal Details</h1>
-
-    <p>
-      Update your developer profile information.
-    </p>
-
-  </div>
-
-
-  <!-- FORM -->
-  <form
-    [formGroup]="developerProfileForm"
-    (ngSubmit)="updateProfile()"
-    class="profile-form"
-  >
-
-    <div class="card">
-
-      <!-- CARD HEADER -->
-      <div class="card-header">
-
-        <div class="header-icon">
-          👤
-        </div>
-
-        <div>
-          <h2>Profile Details</h2>
-
-          <p>
-            Keep your personal information up to date.
-          </p>
-        </div>
-
+  <form [formGroup]="developerProfileForm" (ngSubmit)="updateProfile()" class="profile-form">
+    <section class="profile-section" aria-labelledby="profile-details-title">
+      <div class="section-heading">
+        <h2 id="profile-details-title">Personal information</h2>
+        <p>These details are used to identify and contact you.</p>
       </div>
 
-
-      <!-- FORM CONTENT -->
       <div class="form-grid">
-
-        <!-- FIRST NAME -->
         <div class="form-group">
-
-          <label for="firstName">
-            First Name
-          </label>
-
-          <input
-            id="firstName"
-            type="text"
-            formControlName="firstName"
-            placeholder="Enter your first name"
-          />
-
-          @if (
-            developerProfileForm.get('firstName')?.invalid &&
-            developerProfileForm.get('firstName')?.touched
-          ) {
-            <span class="error-message">
-              First name is required.
-            </span>
+          <label for="firstName">First name</label>
+          <input id="firstName" type="text" formControlName="firstName" placeholder="Enter your first name" autocomplete="given-name" />
+          @if (developerProfileForm.get('firstName')?.invalid && developerProfileForm.get('firstName')?.touched) {
+            <span class="error-message">First name is required.</span>
           }
-
         </div>
 
-
-        <!-- LAST NAME -->
         <div class="form-group">
-
-          <label for="lastName">
-            Last Name
-          </label>
-
-          <input
-            id="lastName"
-            type="text"
-            formControlName="lastName"
-            placeholder="Enter your last name"
-          />
-
-          @if (
-            developerProfileForm.get('lastName')?.invalid &&
-            developerProfileForm.get('lastName')?.touched
-          ) {
-            <span class="error-message">
-              Last name is required.
-            </span>
+          <label for="lastName">Last name</label>
+          <input id="lastName" type="text" formControlName="lastName" placeholder="Enter your last name" autocomplete="family-name" />
+          @if (developerProfileForm.get('lastName')?.invalid && developerProfileForm.get('lastName')?.touched) {
+            <span class="error-message">Last name is required.</span>
           }
-
         </div>
 
-
-        <!-- EMAIL -->
         <div class="form-group full-width">
-
-          <label for="email">
-            Email Address
-          </label>
-
-          <input
-            id="email"
-            type="email"
-            formControlName="email"
-            placeholder="Enter your email address"
-          />
-
-          @if (
-            developerProfileForm.get('email')?.touched &&
-            developerProfileForm.get('email')?.hasError('required')
-          ) {
-            <span class="error-message">
-              Email is required.
-            </span>
+          <label for="email">Email address</label>
+          <input id="email" type="email" formControlName="email" placeholder="Enter your email address" autocomplete="email" />
+          @if (developerProfileForm.get('email')?.touched && developerProfileForm.get('email')?.hasError('required')) {
+            <span class="error-message">Email is required.</span>
           }
-
-          @if (
-            developerProfileForm.get('email')?.touched &&
-            developerProfileForm.get('email')?.hasError('email')
-          ) {
-            <span class="error-message">
-              Please enter a valid email address.
-            </span>
+          @if (developerProfileForm.get('email')?.touched && developerProfileForm.get('email')?.hasError('email')) {
+            <span class="error-message">Please enter a valid email address.</span>
           }
-
         </div>
-
       </div>
+    </section>
 
-
-      <!-- FOOTER -->
-      <div class="card-footer">
-
-        <button
-          type="button"
-          class="cancel-btn"
-          (click)="cancel()"
-          [disabled]="isSaving"
-        >
-          Cancel
-        </button>
-
-
-        <button
-          type="submit"
-          class="save-btn"
-          [disabled]="developerProfileForm.invalid || isSaving"
-        >
-
-          @if (isSaving) {
-
-            <span class="spinner"></span>
-
-            Saving...
-
-          } @else {
-
-            Save Changes
-
-          }
-
-        </button>
-
-      </div>
-
-    </div>
-
+    <footer class="form-actions">
+      <button type="button" class="cancel-btn" (click)="cancel()" [disabled]="isSaving">Cancel</button>
+      <button type="submit" class="save-btn" [disabled]="developerProfileForm.invalid || isSaving">
+        @if (isSaving) { <span class="spinner" aria-hidden="true"></span> Saving... } @else { Save changes }
+      </button>
+    </footer>
   </form>
-
-</div>
+</main>

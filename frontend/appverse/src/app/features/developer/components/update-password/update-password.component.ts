@@ -26,6 +26,8 @@ export class UpdatePasswordComponent {
   response?: MessageResponse;
 
   passwordForm!: FormGroup;
+  showPasswordConfirmation = false;
+  isSaving = false;
 
   constructor(
     private fb: FormBuilder,
@@ -69,16 +71,17 @@ export class UpdatePasswordComponent {
       return;
     }
 
-    const isConfirmed = window.confirm('Are you sure you want to change your password? Please make sure you remember your new password.');
+    this.showPasswordConfirmation = true;
+  }
 
-    if (!isConfirmed) {
-      return;
-    }
+  cancelPasswordUpdate(): void {
+    this.showPasswordConfirmation = false;
+  }
 
+  confirmPasswordUpdate(): void {
+    this.showPasswordConfirmation = false;
+    this.isSaving = true;
     const payload = this.passwordForm.value;
-
-    console.log('PAYLOAD SENT!');
-    console.log(payload);
 
 
     this.developerService
@@ -86,6 +89,7 @@ export class UpdatePasswordComponent {
       .subscribe({
 
         next: response => {
+          this.isSaving = false;
 
           this.notificationService.success(
             response?.message ?? 'Password updated successfully! Please log in again.'
@@ -95,6 +99,7 @@ export class UpdatePasswordComponent {
         },
 
         error: error => {
+          this.isSaving = false;
 
           const message =
             error?.error?.message ??
