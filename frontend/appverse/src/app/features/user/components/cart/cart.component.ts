@@ -5,10 +5,7 @@ import {
   OnInit
 } from '@angular/core';
 
-import {
-  CommonModule,
-  DecimalPipe
-} from '@angular/common';
+import { CommonModule } from '@angular/common';
 
 import { HttpClient } from '@angular/common/http';
 
@@ -73,8 +70,7 @@ interface CartDisplayItem {
     CommonModule,
     RouterModule,
     MatIconModule,
-    MatSnackBarModule,
-    DecimalPipe
+    MatSnackBarModule
   ],
   templateUrl: './cart.component.html',
   styleUrl: './cart.component.scss'

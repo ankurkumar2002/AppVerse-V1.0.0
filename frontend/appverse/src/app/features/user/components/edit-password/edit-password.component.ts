@@ -39,13 +39,14 @@ export class EditPasswordComponent implements OnInit {
   passwordForm!: FormGroup;
 
   isSaving = false;
+  showPasswordConfirmation = false;
 
 
   constructor(
     private notificationService: NotificationService,
     private fb: FormBuilder,
     private userService: UserAuthService
-  ) {}
+  ) { }
 
 
   ngOnInit(): void {
@@ -85,7 +86,15 @@ export class EditPasswordComponent implements OnInit {
       return;
     }
 
+    this.showPasswordConfirmation = true;
+  }
 
+  cancelPasswordUpdate(): void {
+    this.showPasswordConfirmation = false;
+  }
+
+  confirmPasswordUpdate(): void {
+    this.showPasswordConfirmation = false;
     this.isSaving = true;
 
 
@@ -107,7 +116,7 @@ export class EditPasswordComponent implements OnInit {
           this.isSaving = false;
 
           this.notificationService.success(
-            response.str
+            response?.message ?? 'Password updated successfully! Please log in again.'
           );
 
           // Clear password fields after successful update

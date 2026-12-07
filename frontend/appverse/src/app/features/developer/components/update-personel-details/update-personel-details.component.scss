@@ -1,471 +1,161 @@
 :host {
   display: block;
   width: 100%;
-}
-
-
-/* =========================================================
-   PAGE
-   ========================================================= */
-
-.edit-profile-page {
-  width: 100%;
-  padding: 1.5rem 2rem;
-  box-sizing: border-box;
-
   color: #252a30;
 }
 
-
-/* =========================================================
-   PAGE HEADER
-   ========================================================= */
+.edit-profile-page {
+  width: min(100%, 820px);
+  box-sizing: border-box;
+  margin: 0 auto;
+  padding: 2rem clamp(1rem, 4vw, 2.5rem) 3rem;
+}
 
 .page-header {
-  max-width: 900px;
-  margin: 0 auto 1.5rem;
-
-  h1 {
-    margin: 0;
-
-    font-size: 2rem;
-    font-weight: 700;
-
-    color: #252a30;
-  }
-
-  p {
-    margin: 0.45rem 0 0;
-
-    color: #9ca3af;
-
-    font-size: 0.95rem;
-  }
+  margin: 0 0 2.25rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid #e2e0da;
 }
 
-
-/* =========================================================
-   FORM
-   ========================================================= */
-
-.profile-form {
-  max-width: 900px;
-
-  margin: 0 auto;
+.page-eyebrow {
+  display: block;
+  margin-bottom: 0.55rem;
+  color: #287c79;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
 }
 
-
-/* =========================================================
-   CARD
-   ========================================================= */
-
-.card {
-  background: #ffffff;
-
-  border: 1px solid #e2e0da;
-
-  border-radius: 18px;
-
-  overflow: hidden;
-
-  box-shadow:
-    0 10px 30px rgba(0, 0, 0, 0.18);
+.page-header h1 {
+  margin: 0;
+  color: #252a30;
+  font-size: clamp(1.7rem, 4vw, 2.1rem);
+  font-weight: 700;
+  line-height: 1.2;
 }
 
-
-/* =========================================================
-   CARD HEADER
-   ========================================================= */
-
-.card-header {
-  display: flex;
-
-  align-items: center;
-
-  gap: 1rem;
-
-  padding: 1.5rem 1.75rem;
-
-  border-bottom:
-    1px solid #e2e0da;
-
-  h2 {
-    margin: 0;
-
-    font-size: 1.2rem;
-
-    font-weight: 600;
-
-    color: #252a30;
-  }
-
-  p {
-    margin: 0.3rem 0 0;
-
-    color: #9ca3af;
-
-    font-size: 0.88rem;
-  }
+.page-header p {
+  margin: 0.55rem 0 0;
+  color: #62686e;
+  font-size: 0.96rem;
+  line-height: 1.5;
 }
 
+.profile-form { width: 100%; }
 
-/* =========================================================
-   HEADER ICON
-   ========================================================= */
+.profile-section { width: 100%; }
 
-.header-icon {
-  width: 46px;
-  height: 46px;
-
-  min-width: 46px;
-
-  display: flex;
-
-  align-items: center;
-  justify-content: center;
-
-  border-radius: 12px;
-
-  background:
-    rgba(40, 124, 121, 0.15);
-
-  border:
-    1px solid rgba(40, 124, 121, 0.2);
-
-  font-size: 1.25rem;
+.section-heading {
+  margin-bottom: 1.5rem;
 }
 
+.section-heading h2 {
+  margin: 0;
+  color: #252a30;
+  font-size: 1.15rem;
+  font-weight: 650;
+}
 
-/* =========================================================
-   FORM GRID
-   ========================================================= */
+.section-heading p {
+  margin: 0.4rem 0 0;
+  color: #62686e;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
 
 .form-grid {
   display: grid;
-
-  grid-template-columns:
-    repeat(2, minmax(0, 1fr));
-
-  gap: 1.4rem;
-
-  padding: 1.75rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 1.5rem;
+  row-gap: 1.35rem;
 }
-
-
-/* =========================================================
-   FORM GROUP
-   ========================================================= */
 
 .form-group {
   display: flex;
-
+  min-width: 0;
   flex-direction: column;
-
   gap: 0.5rem;
 }
 
-
-.full-width {
-  grid-column: 1 / -1;
-}
-
-
-/* =========================================================
-   LABEL
-   ========================================================= */
+.full-width { grid-column: 1 / -1; }
 
 .form-group label {
+  color: #343b43;
   font-size: 0.88rem;
-
   font-weight: 600;
-
-  color: #59616a;
 }
-
-
-/* =========================================================
-   INPUT
-   ========================================================= */
 
 .form-group input {
   width: 100%;
-
+  min-height: 46px;
   box-sizing: border-box;
-
-  padding: 0.85rem 1rem;
-
-  background: #ffffff;
-
-  border:
-    1px solid #e2e0da;
-
-  border-radius: 10px;
-
-  color: #252a30;
-
-  font-size: 0.95rem;
-
+  padding: 0.75rem 0.85rem;
+  border: 1px solid #cfcdc5;
+  border-radius: 6px;
   outline: none;
-
-  transition:
-    border-color 0.2s ease,
-    box-shadow 0.2s ease,
-    background 0.2s ease;
+  background: #fff;
+  color: #252a30;
+  font: inherit;
+  font-size: 0.94rem;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
 }
 
-
-.form-group input::placeholder {
-  color: #6b7280;
-}
-
-
-.form-group input:hover {
-  border-color:
-    #e2e0da;
-}
-
-
-.form-group input:focus {
-  border-color: #e2e0da;
-
-  background: #ffffff;
-
-  box-shadow:
-    0 0 0 3px
-    rgba(40, 124, 121, 0.15);
-}
-
-
-/* INVALID INPUT */
-
-.form-group input.ng-invalid.ng-touched {
-  border-color: #dc3545;
-}
-
-
-.form-group input.ng-invalid.ng-touched:focus {
-  border-color: #dc3545;
-
-  box-shadow:
-    0 0 0 3px
-    rgba(239, 68, 68, 0.12);
-}
-
-
-/* =========================================================
-   ERROR
-   ========================================================= */
+.form-group input::placeholder { color: #858a8e; }
+.form-group input:hover { border-color: #aeb2af; }
+.form-group input:focus { border-color: #287c79; box-shadow: 0 0 0 3px rgba(40, 124, 121, 0.14); }
+.form-group input.ng-invalid.ng-touched { border-color: #b4232d; }
+.form-group input.ng-invalid.ng-touched:focus { box-shadow: 0 0 0 3px rgba(180, 35, 45, 0.12); }
 
 .error-message {
   color: #b4232d;
-
   font-size: 0.8rem;
-
-  line-height: 1.3;
+  line-height: 1.35;
 }
 
-
-/* =========================================================
-   FOOTER
-   ========================================================= */
-
-.card-footer {
+.form-actions {
   display: flex;
-
   justify-content: flex-end;
-
-  align-items: center;
-
-  gap: 0.8rem;
-
-  padding: 1.25rem 1.75rem;
-
-  border-top:
-    1px solid #e2e0da;
+  gap: 0.75rem;
+  margin-top: 2rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid #e2e0da;
 }
 
-
-/* =========================================================
-   BUTTONS
-   ========================================================= */
-
-.cancel-btn,
-.save-btn {
-  border: none;
-
-  padding: 0.72rem 1.35rem;
-
-  border-radius: 10px;
-
+.form-actions button {
+  min-height: 42px;
+  padding: 0.65rem 1.1rem;
+  border-radius: 6px;
+  font: inherit;
   font-size: 0.9rem;
-
   font-weight: 600;
-
   cursor: pointer;
-
-  transition:
-    transform 0.2s ease,
-    background 0.2s ease,
-    box-shadow 0.2s ease,
-    opacity 0.2s ease;
+  transition: background 150ms ease, border-color 150ms ease;
 }
 
-
-/* =========================================================
-   CANCEL
-   ========================================================= */
-
-.cancel-btn {
-  background:
-    #f8f7f4;
-
-  color: #59616a;
-}
-
-
-.cancel-btn:hover:not(:disabled) {
-  background:
-    #f8f7f4;
-
-  transform: translateY(-1px);
-}
-
-
-.cancel-btn:disabled {
-  opacity: 0.5;
-
-  cursor: not-allowed;
-}
-
-
-/* =========================================================
-   SAVE
-   ========================================================= */
-
-.save-btn {
-  display: flex;
-
-  align-items: center;
-
-  justify-content: center;
-
-  min-width: 130px;
-
-  background:
-    #287c79;
-
-  color: #252a30;
-
-  box-shadow:
-    0 5px 14px
-    rgba(40, 124, 121, 0.22);
-}
-
-
-.save-btn:hover:not(:disabled) {
-  transform: translateY(-2px);
-
-  box-shadow:
-    0 7px 18px
-    rgba(40, 124, 121, 0.32);
-}
-
-
-.save-btn:disabled {
-  opacity: 0.45;
-
-  cursor: not-allowed;
-
-  transform: none;
-
-  box-shadow: none;
-}
-
-
-/* =========================================================
-   SPINNER
-   ========================================================= */
+.cancel-btn { border: 1px solid #cfcdc5; background: transparent; color: #4b535b; }
+.cancel-btn:hover:not(:disabled) { background: #eeede8; }
+.save-btn { display: inline-flex; align-items: center; justify-content: center; min-width: 132px; border: 1px solid #287c79; background: #287c79; color: #fff; }
+.save-btn:hover:not(:disabled) { border-color: #216764; background: #216764; }
+.form-actions button:disabled { opacity: 0.55; cursor: not-allowed; }
+.form-actions button:focus-visible { outline: 3px solid rgba(40, 124, 121, 0.25); outline-offset: 2px; }
 
 .spinner {
-  display: inline-block;
-
   width: 14px;
   height: 14px;
-
   margin-right: 0.5rem;
-
-  border:
-    2px solid
-    #e2e0da;
-
-  border-top-color: #e2e0da;
-
+  border: 2px solid rgba(255, 255, 255, 0.45);
+  border-top-color: #fff;
   border-radius: 50%;
-
-  animation:
-    spin 0.7s linear infinite;
+  animation: spin 700ms linear infinite;
 }
 
+@keyframes spin { to { transform: rotate(360deg); } }
 
-@keyframes spin {
-
-  to {
-    transform: rotate(360deg);
-  }
-
-}
-
-
-/* =========================================================
-   RESPONSIVE
-   ========================================================= */
-
-@media (max-width: 700px) {
-
-  .edit-profile-page {
-    padding: 1rem;
-  }
-
-
-  .page-header {
-    margin-bottom: 1.25rem;
-  }
-
-
-  .page-header h1 {
-    font-size: 1.6rem;
-  }
-
-
-  .form-grid {
-    grid-template-columns: 1fr;
-
-    padding: 1.25rem;
-  }
-
-
-  .full-width {
-    grid-column: auto;
-  }
-
-
-  .card-header {
-    padding: 1.25rem;
-  }
-
-
-  .card-footer {
-    padding: 1.25rem;
-
-    flex-direction: column-reverse;
-
-    align-items: stretch;
-  }
-
-
-  .cancel-btn,
-  .save-btn {
-    width: 100%;
-  }
-
+@media (max-width: 640px) {
+  .edit-profile-page { padding-top: 1.4rem; }
+  .page-header { margin-bottom: 1.6rem; }
+  .form-grid { grid-template-columns: minmax(0, 1fr); row-gap: 1.15rem; }
+  .full-width { grid-column: auto; }
+  .form-actions { justify-content: stretch; }
+  .form-actions button { flex: 1; }
 }

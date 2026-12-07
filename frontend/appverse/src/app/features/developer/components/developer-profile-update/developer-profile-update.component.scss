@@ -1,466 +1,167 @@
-/* =========================================================
-   MAIN CONTAINER
-   ========================================================= */
-
-.profile-page-container {
-  max-width: 1000px;
-  margin: 0 auto;
+:host {
+  display: block;
+  width: 100%;
+  color: var(--app-text-primary, #252a30);
 }
 
-
-/* =========================================================
-   HEADER
-   ========================================================= */
+.profile-page-container {
+  width: min(100%, 920px);
+  box-sizing: border-box;
+  margin: 0 auto;
+  padding: 1.5rem clamp(1rem, 3vw, 2rem) 3rem;
+}
 
 .profile-header {
   display: flex;
   align-items: center;
-  gap: 1.5rem;
-  margin-bottom: 2.5rem;
-
-  .profile-avatar {
-    width: 82px;
-    height: 82px;
-    border-radius: 22px;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    flex-shrink: 0;
-    overflow: hidden;
-
-    background: #eeede8;
-
-    border: 1px solid #cfcdc5;
-
-    box-shadow: none;
-
-    img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .placeholder-icon {
-      font-size: 2rem;
-      color: var(--app-primary);
-    }
-
-    .profile-avatar {
-      .avatar-initials {
-        font-size: 1.7rem;
-        font-weight: 700;
-        letter-spacing: 0.02em;
-        color: var(--app-text-primary);
-        color: var(--app-text-primary);
-      }
-
-      .placeholder-icon {
-        font-size: 2rem;
-        color: #59616a;
-        /* visible on the dark gradient background */
-      }
-    }
-  }
-
-  .profile-info {
-    h1 {
-      font-size: 2.25rem;
-      font-weight: 700;
-      margin: 0;
-      line-height: 1.15;
-    }
-
-    .profile-email {
-      font-size: 1rem;
-      color: var(--app-text-secondary);
-      margin-top: 0.4rem;
-    }
-  }
+  gap: 1.25rem;
+  margin: 0 0 2.5rem;
+  padding-bottom: 1.75rem;
+  border-bottom: 1px solid var(--app-border, #e2e0da);
 }
 
-.profile-eyebrow {
-  display: block;
-  margin-bottom: 0.45rem;
-
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-
-  color: #287c79;
+.profile-avatar {
+  display: grid;
+  width: 72px;
+  height: 72px;
+  flex: 0 0 72px;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid var(--app-border-strong, #cfcdc5);
+  border-radius: 16px;
+  background: var(--app-surface-3, #eeede8);
 }
 
-
-/* =========================================================
-   GRADIENT TEXT
-   ========================================================= */
-
-.gradient-text {
-  color: var(--app-text-primary);
+.profile-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.avatar-initials { color: var(--app-text-primary, #252a30); font-size: 1.4rem; font-weight: 700; }
+.placeholder-icon { color: var(--app-primary, #287c79); font-size: 1.8rem; }
+.profile-info { min-width: 0; }
+.profile-eyebrow { display: block; margin-bottom: 0.4rem; color: var(--app-primary, #287c79); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; }
+.profile-title-row { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem 1.25rem; }
+.profile-info h1 { margin: 0; color: var(--app-text-primary, #252a30); font-size: clamp(1.75rem, 4vw, 2.2rem); font-weight: 700; line-height: 1.2; }
+.change-password-button {
+  display: inline-flex;
+  min-height: 38px;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.8rem;
+  border: 1px solid var(--app-border-strong, #cfcdc5);
+  border-radius: 6px;
+  background: var(--app-surface, #fff);
+  color: var(--app-text-secondary, #4b535b);
+  font: inherit;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 150ms ease, background 150ms ease, color 150ms ease;
 }
-
-
-/* =========================================================
-   FORM SECTIONS
-   ========================================================= */
+.change-password-button:hover { border-color: var(--app-primary, #287c79); background: var(--app-primary-soft, #eeede8); color: var(--app-primary, #287c79); }
+.change-password-button:focus-visible { outline: 3px solid rgba(40, 124, 121, 0.2); outline-offset: 2px; }
+.change-password-button i { font-size: 0.85rem; }
+.profile-email { margin: 0.4rem 0 0; color: var(--app-text-secondary, #4b535b); font-size: 0.94rem; }
+.gradient-text { color: var(--app-text-primary, #252a30); }
 
 .form-section {
-  border: 1px solid var(--app-border);
-  background: #ffffff;
-
-  border-radius: 16px;
-
-  padding: 24px;
-  margin-bottom: 2.25rem;
-
-  box-shadow:
-    0 12px 35px rgba(0, 0, 0, 0.16),
-    inset 0 1px 0 rgba(255, 255, 255, 0.025);
-
-  legend {
-    font-size: 1.15rem;
-    font-weight: 600;
-
-    color: var(--app-text-primary);
-
-    padding: 0 12px;
-    margin-left: -12px;
-  }
+  margin: 0;
+  padding: 0 0 2rem;
+  border: 0;
+  border-bottom: 1px solid var(--app-border, #e2e0da);
+  background: transparent;
+  box-shadow: none;
 }
 
-
-/* =========================================================
-   FORM GRID
-   ========================================================= */
-
-.form-grid {
-  display: grid;
-
-  grid-template-columns: 1fr 1fr;
-
-  column-gap: 1.5rem;
-  row-gap: 1.75rem;
-
-  @media (max-width: 768px) {
-    grid-template-columns: 1fr;
-  }
+.form-section + .form-section { margin-top: 2rem; }
+.section-title { margin-bottom: 1.4rem; color: var(--app-text-primary, #252a30); font-size: 1.15rem; font-weight: 650; }
+.information-section {
+  margin: 0;
+  padding: 0 0 2rem;
+  border-bottom: 1px solid var(--app-border, #e2e0da);
 }
-
-
-/* =========================================================
-   FORM GROUP
-   ========================================================= */
-
-.form-group {
-  display: flex;
-  flex-direction: column;
-  gap: 0.55rem;
-
-  &.full-width {
-    grid-column: 1 / -1;
-  }
-
-  label {
-    font-size: 0.88rem;
-    font-weight: 500;
-
-    color: #b6bad0;
-  }
-
-  small {
-    font-size: 0.78rem;
-    line-height: 1.4;
-
-    color: var(--app-text-muted);
-  }
-}
-
-
-/* =========================================================
-   FORM ACTIONS
-   ========================================================= */
-
-.form-actions {
-  display: flex;
-  justify-content: flex-end;
-
-  padding-top: 1.75rem;
-  margin-top: 0.5rem;
-
-  border-top: 1px solid var(--app-border);
-}
-
-
-/* =========================================================
-   PRIMENG
-   ========================================================= */
+.information-section + .information-section { margin-top: 2rem; }
+.information-section h2 { margin: 0 0 1.2rem; color: var(--app-text-primary, #252a30); font-size: 1.15rem; font-weight: 650; }
+.information-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.35rem 1.5rem; margin: 0; }
+.information-item { min-width: 0; }
+.information-item dt { margin-bottom: 0.45rem; color: var(--app-text-muted, #62686e); font-size: 0.8rem; font-weight: 600; }
+.information-item dd { margin: 0; color: var(--app-text-primary, #252a30); font-size: 0.98rem; line-height: 1.5; overflow-wrap: anywhere; }
+.information-item-wide { grid-column: 1 / -1; }
+.profile-bio-value { white-space: pre-wrap; }
+.form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 1.5rem; row-gap: 1.5rem; }
+.form-group { display: flex; min-width: 0; flex-direction: column; gap: 0.5rem; }
+.form-group.full-width { grid-column: 1 / -1; }
+.form-group label { color: var(--app-text-secondary, #4b535b); font-size: 0.88rem; font-weight: 600; }
+.form-group small { color: var(--app-text-muted, #62686e); font-size: 0.78rem; line-height: 1.4; }
 
 :host ::ng-deep {
-
-  /* -------------------------------------------------------
-     INPUTS + TEXTAREA + DROPDOWN
-     ------------------------------------------------------- */
-
-  /* -------------------------------------------------------
-   TEXTAREA — target the directive attribute directly,
-   since PrimeNG's emitted class name varies by version
-   ------------------------------------------------------- */
-
-  textarea.p-inputtextarea,
-  textarea[pInputTextarea],
-  textarea.p-textarea {
-    display: block;
-    min-height: 130px;
-    padding: 0.85rem;
-    resize: vertical;
-    line-height: 1.55;
-
-    background: #ffffff !important;
-    color: var(--app-text-primary) !important;
-    font-family: inherit !important;
-
-    border: 1px solid #d8d5ce !important;
-    border-radius: 10px !important;
-
-    &::placeholder {
-      color: #666b7e !important;
-      opacity: 1;
-    }
-
-    &:hover {
-      border-color: rgba(40, 124, 121, 0.35) !important;
-    }
-
-    &:focus {
-      border-color: var(--app-primary) !important;
-      box-shadow:
-        0 0 0 1px rgba(40, 124, 121, 0.25),
-        0 0 18px rgba(40, 124, 121, 0.08) !important;
-      outline: none;
-    }
-  }
-
-  .p-inputtext,
-  .p-inputtextarea,
-  .p-dropdown {
+  .p-inputtext, .p-inputtextarea, .p-dropdown {
     width: 100%;
-
-    background: #ffffff !important;
-
-    color: var(--app-text-primary) !important;
-
-    border: 1px solid #d8d5ce !important;
-
-    border-radius: 10px !important;
-
+    box-sizing: border-box;
+    border: 1px solid var(--app-border-strong, #cfcdc5) !important;
+    border-radius: 6px !important;
+    background: var(--app-surface, #fff) !important;
+    color: var(--app-text-primary, #252a30) !important;
     box-shadow: none !important;
-
-    transition:
-      border-color 0.2s ease,
-      box-shadow 0.2s ease,
-      background 0.2s ease;
+    font-family: inherit;
   }
 
+  .p-inputtext { min-height: 46px; padding: 0.75rem 0.85rem; }
+  .p-inputtextarea { display: block; min-height: 120px; padding: 0.8rem 0.85rem; resize: vertical; line-height: 1.5; }
+  .p-inputtext[readonly], .p-inputtextarea[readonly] { background: var(--app-surface-2, #f8f7f4) !important; color: var(--app-text-secondary, #4b535b) !important; cursor: default; }
+  .p-inputtext::placeholder, .p-inputtextarea::placeholder { color: #858a8e !important; opacity: 1; }
+  .p-dropdown { display: flex; min-height: 46px; align-items: center; }
+  .p-dropdown .p-dropdown-label { display: flex; align-items: center; color: var(--app-text-primary, #252a30) !important; background: transparent !important; }
+  .p-dropdown .p-dropdown-trigger { color: var(--app-text-secondary, #4b535b) !important; background: transparent !important; }
+  .p-inputtext:hover, .p-inputtextarea:hover, .p-dropdown:hover { border-color: #aeb2af !important; }
+  .p-inputtext:enabled:focus, .p-inputtextarea:enabled:focus, .p-dropdown.p-focus { border-color: var(--app-primary, #287c79) !important; box-shadow: 0 0 0 3px rgba(40, 124, 121, 0.14) !important; }
+  .p-button { min-height: 42px; padding: 0.65rem 1.1rem; border: 1px solid var(--app-primary, #287c79) !important; border-radius: 6px !important; background: var(--app-primary, #287c79) !important; color: #fff !important; box-shadow: none !important; font-weight: 600; }
+  .p-button:enabled:hover { border-color: var(--app-primary-hover, #216764) !important; background: var(--app-primary-hover, #216764) !important; }
+}
 
-  /* -------------------------------------------------------
-     TEXT INPUT
-     ------------------------------------------------------- */
+.form-actions { display: flex; justify-content: flex-end; padding-top: 1.5rem; }
+.edit-profile-button {
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.65rem 1.1rem;
+  border: 1px solid var(--app-primary, #287c79);
+  border-radius: 6px;
+  background: var(--app-primary, #287c79);
+  color: #fff;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 150ms ease, background 150ms ease;
+}
+.edit-profile-button:hover:not(:disabled) { border-color: var(--app-primary-hover, #216764); background: var(--app-primary-hover, #216764); }
+.edit-profile-button:focus-visible { outline: 3px solid rgba(40, 124, 121, 0.2); outline-offset: 2px; }
+.edit-profile-button:disabled { opacity: 0.55; cursor: wait; }
+.cancel-profile-button {
+  min-height: 42px;
+  padding: 0.65rem 1.1rem;
+  border: 1px solid var(--app-border-strong, #cfcdc5);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--app-text-secondary, #4b535b);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.cancel-profile-button:hover:not(:disabled) { background: var(--app-surface-3, #eeede8); }
+.cancel-profile-button:focus-visible { outline: 3px solid rgba(40, 124, 121, 0.2); outline-offset: 2px; }
+.cancel-profile-button:disabled { opacity: 0.55; cursor: wait; }
 
-  .p-inputtext {
-    min-height: 46px;
-    padding: 0.75rem 0.85rem;
-
-    &::placeholder {
-      color: #666b7e !important;
-      opacity: 1;
-    }
-
-    &:hover {
-      border-color: rgba(40, 124, 121, 0.35) !important;
-    }
-
-    &:enabled:focus {
-      border-color: var(--app-primary) !important;
-
-      box-shadow:
-        0 0 0 1px rgba(40, 124, 121, 0.25),
-        0 0 18px rgba(40, 124, 121, 0.08) !important;
-    }
-  }
-
-
-  /* -------------------------------------------------------
-     BIO TEXTAREA
-     ------------------------------------------------------- */
-
-  .p-inputtextarea {
-    display: block;
-
-    min-height: 130px;
-
-    padding: 0.85rem;
-
-    resize: vertical;
-
-    line-height: 1.55;
-
-    background: #ffffff !important;
-
-    color: var(--app-text-primary) !important;
-
-    font-family: inherit !important;
-
-    &::placeholder {
-      color: #666b7e !important;
-      opacity: 1;
-    }
-
-    &:hover {
-      border-color: rgba(40, 124, 121, 0.35) !important;
-    }
-
-    &:focus {
-      border-color: var(--app-primary) !important;
-
-      box-shadow:
-        0 0 0 1px rgba(40, 124, 121, 0.25),
-        0 0 18px rgba(40, 124, 121, 0.08) !important;
-
-      outline: none;
-    }
-  }
-
-
-  /* -------------------------------------------------------
-     DROPDOWN CLOSED STATE
-     ------------------------------------------------------- */
-
-  .p-dropdown {
-    min-height: 46px;
-
-    display: flex;
-    align-items: center;
-
-    background: #ffffff !important;
-
-    border: 1px solid #d8d5ce !important;
-
-    &:hover {
-      border-color: rgba(40, 124, 121, 0.35) !important;
-    }
-
-    &.p-focus {
-      border-color: var(--app-primary) !important;
-
-      box-shadow:
-        0 0 0 1px rgba(40, 124, 121, 0.25),
-        0 0 18px rgba(40, 124, 121, 0.08) !important;
-    }
-
-    .p-dropdown-label {
-      color: var(--app-text-primary) !important;
-      background: transparent !important;
-    }
-
-    .p-dropdown-label.p-placeholder {
-      color: #666b7e !important;
-    }
-
-    .p-dropdown-trigger {
-      color: #aeb3c7 !important;
-      background: transparent !important;
-    }
-  }
-
-
-  /* -------------------------------------------------------
-     DROPDOWN OPEN PANEL
-     
-     appendTo="body" means this is rendered outside
-     the component, so we explicitly style the panel.
-     ------------------------------------------------------- */
-
-  
-
-
-  /* -------------------------------------------------------
-     BUTTON
-     ------------------------------------------------------- */
-
-  .p-button {
-    background:
-      #287c79;
-
-    border: none !important;
-
-    color: #252a30 !important;
-
-    border-radius: 9px !important;
-
-    font-weight: 600;
-
-    padding: 0.7rem 1.2rem;
-
-    box-shadow:
-      0 6px 18px rgba(40, 124, 121, 0.22);
-
-    transition:
-      transform 0.2s ease,
-      box-shadow 0.2s ease,
-      filter 0.2s ease;
-
-    &:enabled:hover {
-      filter: brightness(1.08);
-
-      transform: translateY(-1px);
-
-      box-shadow:
-        0 8px 22px rgba(40, 124, 121, 0.30);
-    }
-
-    &:disabled {
-      opacity: 0.55;
-      box-shadow: none;
-    }
-  }
-
-
-  /* -------------------------------------------------------
-     TOAST
-     ------------------------------------------------------- */
-
-  .p-toast .p-toast-message {
-    background:
-      #ffffff;
-
-    border: 1px solid var(--app-border) !important;
-
-    border-left: 4px solid var(--app-primary) !important;
-
-    border-radius: 10px;
-
-    box-shadow:
-      0 15px 35px rgba(0, 0, 0, 0.35);
-
-    .p-toast-summary {
-      color: var(--app-text-primary) !important;
-    }
-
-    .p-toast-detail {
-      color: var(--app-text-secondary) !important;
-    }
-
-    &.p-toast-message-success {
-      border-left-color: var(--app-success) !important;
-    }
-
-    &.p-toast-message-warn {
-      border-left-color: #e2e0da !important;
-    }
-
-    &.p-toast-message-error {
-      border-left-color: var(--app-danger) !important;
-    }
-  }
+@media (max-width: 640px) {
+  .profile-page-container { padding-top: 1rem; }
+  .profile-header { align-items: flex-start; gap: 1rem; margin-bottom: 1.75rem; }
+  .profile-title-row { align-items: flex-start; gap: 0.7rem; }
+  .profile-avatar { width: 58px; height: 58px; flex-basis: 58px; border-radius: 13px; }
+  .information-grid { grid-template-columns: minmax(0, 1fr); row-gap: 1.1rem; }
+  .information-item-wide { grid-column: auto; }
+  .form-grid { grid-template-columns: minmax(0, 1fr); row-gap: 1.2rem; }
+  .form-group.full-width { grid-column: auto; }
+  .form-actions, .form-actions :host ::ng-deep .p-button { width: 100%; }
 }

@@ -14,15 +14,71 @@
 
     <div class="profile-info">
       <span class="profile-eyebrow">DEVELOPER PROFILE</span>
-      <h1 class="gradient-text">Update Profile</h1>
+      <div class="profile-title-row">
+        <h1 class="gradient-text">{{ isEditing ? 'Edit profile' : 'Developer profile' }}</h1>
+        <button type="button" class="change-password-button" (click)="passwordUpdatePage()">
+          <i class="pi pi-lock" aria-hidden="true"></i>
+          <span>Change password</span>
+        </button>
+      </div>
       <p class="profile-email">{{ developerForm.get('email')?.value }}</p>
     </div>
   </div>
 
+  @if (!isEditing) {
+    <div class="profile-information-view">
+      <section class="information-section" aria-labelledby="identity-info-title">
+        <h2 id="identity-info-title">Core identity</h2>
+        <dl class="information-grid">
+          <div class="information-item">
+            <dt>Display name</dt>
+            <dd>{{ developerForm.get('name')?.value || 'Not provided' }}</dd>
+          </div>
+          <div class="information-item">
+            <dt>Developer type</dt>
+            <dd>{{ developerForm.get('developerType')?.value === 'COMPANY' ? 'Company' : 'Individual' }}</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="information-section" aria-labelledby="presence-info-title">
+        <h2 id="presence-info-title">Public presence</h2>
+        <dl class="information-grid">
+          <div class="information-item">
+            <dt>Logo</dt>
+            <dd>{{ developerForm.get('logoUrl')?.value || 'Not provided' }}</dd>
+          </div>
+          <div class="information-item">
+            <dt>Website</dt>
+            <dd>{{ developerForm.get('website')?.value || 'Not provided' }}</dd>
+          </div>
+          <div class="information-item">
+            <dt>Company name</dt>
+            <dd>{{ developerForm.get('companyName')?.value || 'Not provided' }}</dd>
+          </div>
+          <div class="information-item">
+            <dt>Location</dt>
+            <dd>{{ developerForm.get('location')?.value || 'Not provided' }}</dd>
+          </div>
+          <div class="information-item information-item-wide">
+            <dt>Bio</dt>
+            <dd class="profile-bio-value">{{ developerForm.get('bio')?.value || 'No bio added yet.' }}</dd>
+          </div>
+        </dl>
+      </section>
+
+      <div class="form-actions">
+        <button type="button" class="edit-profile-button" (click)="enableProfileEditing()" [disabled]="loading">
+          <i class="pi pi-pencil" aria-hidden="true"></i>
+          Edit profile
+        </button>
+      </div>
+    </div>
+  } @else {
   <form [formGroup]="developerForm" (ngSubmit)="updateDeveloperProfile()">
 
-    <fieldset class="form-section">
-      <legend>Core Identity</legend>
+    <section class="form-section" aria-labelledby="identity-title">
+      <div class="section-title" id="identity-title">Core identity</div>
 
       <div class="form-grid">
 
@@ -45,10 +101,10 @@
         </div>
 
       </div>
-    </fieldset>
+    </section>
 
-    <fieldset class="form-section">
-      <legend>Public Presence</legend>
+    <section class="form-section" aria-labelledby="presence-title">
+      <div class="section-title" id="presence-title">Public presence</div>
 
       <div class="form-grid">
 
@@ -95,13 +151,17 @@
         </div>
 
       </div>
-    </fieldset>
+    </section>
 
     <div class="form-actions">
+      <button type="button" class="cancel-profile-button" (click)="cancelProfileEditing()" [disabled]="loading">
+        Cancel
+      </button>
       <button pButton type="submit" label="Save Changes" icon="pi pi-check" [loading]="loading"
         [disabled]="developerForm.invalid || loading">
       </button>
     </div>
 
   </form>
+  }
 </div>

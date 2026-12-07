@@ -22,6 +22,7 @@ import { DropdownModule } from 'primeng/dropdown';
 import { ButtonModule } from 'primeng/button';
 import { ToastModule } from 'primeng/toast';
 import { TabViewModule } from 'primeng/tabview';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-developer-profile-update',
@@ -65,6 +66,8 @@ export class DeveloperProfileUpdateComponent implements OnInit {
   developerForm: FormGroup;
 
   loading = false;
+  isEditing = false;
+  private profileSnapshot: Record<string, unknown> = {};
 
   logoPreviewUrl: string | null = null;
 
@@ -82,7 +85,8 @@ export class DeveloperProfileUpdateComponent implements OnInit {
   constructor(
     private fb: FormBuilder,
     private developerService: DeveloperService,
-    private messageService: MessageService
+    private messageService: MessageService,
+    private router: Router
   ) {
 
     this.developerForm = this.fb.group({
@@ -167,6 +171,8 @@ export class DeveloperProfileUpdateComponent implements OnInit {
           this.logoPreviewUrl =
             developer.logoUrl ?? null;
 
+          this.profileSnapshot = this.developerForm.getRawValue();
+
           this.loading = false;
         },
 
@@ -180,6 +186,8 @@ export class DeveloperProfileUpdateComponent implements OnInit {
           });
 
           await this.loadKeycloakFallbacks();
+
+          this.profileSnapshot = this.developerForm.getRawValue();
 
           this.loading = false;
         }
@@ -231,7 +239,25 @@ export class DeveloperProfileUpdateComponent implements OnInit {
     return (first + last).toUpperCase();
   }
 
+  passwordUpdatePage(): void{
+    this.router.navigate(['/developer/update-password']);
+  }
+
+  enableProfileEditing(): void {
+    this.isEditing = true;
+  }
+
+  cancelProfileEditing(): void {
+    this.developerForm.patchValue(this.profileSnapshot);
+    this.logoPreviewUrl = this.developerForm.get('logoUrl')?.value || null;
+    this.isEditing = false;
+  }
+
   updateDeveloperProfile(): void {
+
+    if (!this.isEditing) {
+      return;
+    }
 
     if (this.developerForm.invalid) {
 
@@ -268,7 +294,9 @@ export class DeveloperProfileUpdateComponent implements OnInit {
               'Profile updated successfully!'
           });
 
+          this.profileSnapshot = this.developerForm.getRawValue();
           this.loading = false;
+          this.isEditing = false;
         },
 
         error: err => {
