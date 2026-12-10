@@ -24,4 +24,6 @@ public interface UserSubscriptionRepository extends JpaRepository<UserSubscripti
             UserSubscriptionStatus status, boolean autoRenew, Instant dateThreshold);
 
     boolean existsByUserIdAndSubscriptionPlanIdAndStatus(String userId, String id, UserSubscriptionStatus active);
+
+    UserSubscription findByUserIdAndapplicationId(String userId, String applicationId);
 }

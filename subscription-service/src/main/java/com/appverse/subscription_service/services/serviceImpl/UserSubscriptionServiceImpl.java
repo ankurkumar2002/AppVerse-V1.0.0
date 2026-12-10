@@ -11,6 +11,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.appverse.subscription_service.dto.CreateUserSubscriptionRequest;
+import com.appverse.subscription_service.dto.SubscriptionCheckRequest;
 import com.appverse.subscription_service.dto.UserSubscriptionResponse;
 import com.appverse.subscription_service.enums.SubscriptionPlanStatus;
 import com.appverse.subscription_service.enums.UserSubscriptionStatus;
@@ -98,6 +99,18 @@ public class UserSubscriptionServiceImpl implements UserSubscriptionService {
                                 .stream()
                                 .map(mapper::toUserSubscriptionResponse)
                                 .collect(Collectors.toList());
+        }
+
+        @Override
+        public Boolean checkSubscriptionStatus(SubscriptionCheckRequest request){
+                UserSubscription userSub = subscriptionRepository.findByUserIdAndapplicationId(request.userId(), request.applicationId());
+
+                // if (userSub.getStatus() != UserSubscriptionStatus.ACTIVE || userSub.getCurrentPeriodEndDate()) {
+                        
+                // }
+
+                return false;
+
         }
 
 }
