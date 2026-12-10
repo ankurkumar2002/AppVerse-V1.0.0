@@ -26,42 +26,39 @@ import java.util.UUID;
 public class UserSubscription {
 
     @Id
-    @Column(length = 36) // For UUID string
+    @Column(length = 36)
     private String id;
 
     @Column(nullable = false, length = 255)
-    private String userId; // Keycloak User ID
+    private String userId;
+
+    @Column(name = "application_id", nullable = false, length = 36)
+    private String applicationId;
 
     @Column(name = "subscription_plan_id", nullable = false, length = 36)
-    private String subscriptionPlanId; // FK to SubscriptionPlan.id (conceptually)
-
-    // If SubscriptionPlan is also an entity in this service, you can use @ManyToOne
-    // @ManyToOne(fetch = FetchType.LAZY)
-    // @JoinColumn(name = "subscription_plan_id", nullable = false)
-    // private SubscriptionPlan plan;
-    // For now, keeping it as String ID for simplicity, assuming plan details are fetched as needed.
+    private String subscriptionPlanId; 
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 50)
     private UserSubscriptionStatus status;
 
     @Column(nullable = false)
-    private Instant startDate; // When the subscription (or trial) period began
+    private Instant startDate; 
 
-    @Column // End of the entire subscription if it's non-renewing or cancelled
+    @Column
     private Instant endDate;
 
     @Column(name = "current_period_start_date", nullable = false)
     private Instant currentPeriodStartDate;
 
     @Column(name = "current_period_end_date", nullable = false)
-    private Instant currentPeriodEndDate; // Next renewal/expiry date of current term
+    private Instant currentPeriodEndDate;
 
     @Column(name = "trial_end_date")
     private Instant trialEndDate;
 
     @Column(name = "cancelled_at")
-    private Instant cancelledAt; // When cancellation was requested
+    private Instant cancelledAt;
 
     @Column(name = "cancellation_reason", columnDefinition = "TEXT")
     private String cancellationReason;
@@ -70,15 +67,12 @@ public class UserSubscription {
     @Builder.Default
     private boolean autoRenew = true;
 
-    // ID of the StoredPaymentMethod in PaymentService to be used for renewals
     @Column(name = "stored_payment_method_id", length = 36)
     private String storedPaymentMethodId;
 
-    // If the payment gateway manages the recurring subscription (e.g., Stripe Subscription ID sub_xxx)
     @Column(name = "gateway_subscription_id", length = 255)
     private String gatewaySubscriptionId;
 
-    // ID of the last successful PaymentTransaction in PaymentService for this subscription
     @Column(name = "last_successful_payment_id", length = 36)
     private String lastSuccessfulPaymentId;
 
