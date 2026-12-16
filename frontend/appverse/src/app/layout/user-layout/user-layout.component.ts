@@ -10,6 +10,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatTooltipModule } from '@angular/material/tooltip';
 
 import { getKeycloak } from '../../core/auth/keycloak';
+import { ThemeControlComponent } from '../../shared/theme-control/theme-control.component';
 
 @Component({
   selector: 'app-user-layout',
@@ -23,7 +24,8 @@ import { getKeycloak } from '../../core/auth/keycloak';
     MatListModule,
     MatIconModule,
     MatButtonModule,
-    MatTooltipModule
+    MatTooltipModule,
+    ThemeControlComponent
   ],
 
   templateUrl: './user-layout.component.html',

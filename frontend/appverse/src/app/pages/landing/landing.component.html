@@ -12,11 +12,7 @@
     <span class="spacer"></span>
 
     <!-- Theme Toggle -->
-    <button mat-icon-button class="theme-button" (click)="toggleTheme()" aria-label="Toggle theme">
-      <mat-icon>
-        {{ isDarkMode ? 'light_mode' : 'dark_mode' }}
-      </mat-icon>
-    </button>
+    <app-theme-control></app-theme-control>
 
 
     <!-- ================= USER MENU ================= -->

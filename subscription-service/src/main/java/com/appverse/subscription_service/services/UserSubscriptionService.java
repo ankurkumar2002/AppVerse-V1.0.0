@@ -3,6 +3,7 @@ package com.appverse.subscription_service.services;
 import java.util.List;
 
 import com.appverse.subscription_service.dto.CreateUserSubscriptionRequest;
+import com.appverse.subscription_service.dto.SubscriptionAccessResponseDTO;
 import com.appverse.subscription_service.dto.SubscriptionCheckRequest;
 import com.appverse.subscription_service.dto.UserSubscriptionResponse;
 
@@ -14,5 +15,5 @@ public interface UserSubscriptionService {
 
     List<UserSubscriptionResponse> getUserSubscriptions(String userId);
 
-    Boolean checkSubscriptionStatus(SubscriptionCheckRequest request);
+    SubscriptionAccessResponseDTO checkSubscriptionStatus(SubscriptionCheckRequest request);
 }

@@ -18,7 +18,7 @@
      * UserLayout already provides the main page background.
      */
     background: transparent;
-    color: #252a30;
+    color: var(--app-text-primary, #252a30);
 }
 
 
@@ -34,12 +34,12 @@
         margin: 0;
         font-size: 2rem;
         font-weight: 700;
-        color: #252a30;
+        color: var(--app-text-primary, #252a30);
     }
 
     p {
         margin: 0.5rem 0 0;
-        color: #9ca3af;
+        color: var(--app-text-muted, #9ca3af);
         font-size: 0.95rem;
     }
 }
@@ -64,9 +64,9 @@
     width: 100%;
     box-sizing: border-box;
 
-    background: #ffffff;
+    background: var(--app-surface, #ffffff);
 
-    border: 1px solid #e2e0da;
+    border: 1px solid var(--app-border, #e2e0da);
 
     border-radius: 18px;
 
@@ -87,18 +87,18 @@
 
     padding: 1.75rem;
 
-    border-bottom: 1px solid #e2e0da;
+    border-bottom: 1px solid var(--app-border, #e2e0da);
 
     h2 {
         margin: 0;
         font-size: 1.25rem;
         font-weight: 600;
-        color: #252a30;
+        color: var(--app-text-primary, #252a30);
     }
 
     p {
         margin: 0.35rem 0 0;
-        color: #9ca3af;
+        color: var(--app-text-muted, #9ca3af);
         font-size: 0.9rem;
     }
 }
@@ -166,7 +166,7 @@
 .form-group label {
     font-size: 0.9rem;
     font-weight: 600;
-    color: #59616a;
+    color: var(--app-text-secondary, #59616a);
 }
 
 
@@ -180,13 +180,13 @@
 
     padding: 0.85rem 1rem;
 
-    background: #ffffff;
+    background: var(--app-surface, #ffffff);
 
-    border: 1px solid #e2e0da;
+    border: 1px solid var(--app-border, #e2e0da);
 
     border-radius: 10px;
 
-    color: #252a30;
+    color: var(--app-text-primary, #252a30);
 
     font-size: 0.95rem;
 
@@ -200,19 +200,19 @@
 
 
 .form-group input::placeholder {
-    color: #6b7280;
+    color: var(--app-text-muted, #6b7280);
 }
 
 
 .form-group input:hover {
-    border-color: #e2e0da;
+    border-color: var(--app-border, #e2e0da);
 }
 
 
 .form-group input:focus {
-    border-color: #e2e0da;
+    border-color: var(--app-border, #e2e0da);
 
-    background: #ffffff;
+    background: var(--app-surface, #ffffff);
 
     box-shadow:
         0 0 0 3px rgba(40, 124, 121, 0.15);
@@ -224,7 +224,7 @@
    ========================================================= */
 
 .error-message {
-    color: #b4232d;
+    color: var(--app-danger, #b4232d);
     font-size: 0.8rem;
 }
 
@@ -242,7 +242,7 @@
 
     padding: 1.5rem 2rem;
 
-    border-top: 1px solid #e2e0da;
+    border-top: 1px solid var(--app-border, #e2e0da);
 }
 
 
@@ -275,14 +275,14 @@
    ========================================================= */
 
 .cancel-btn {
-    background: #f8f7f4;
+    background: var(--app-surface-2, #f8f7f4);
 
-    color: #59616a;
+    color: var(--app-text-secondary, #59616a);
 }
 
 
 .cancel-btn:hover {
-    background: #f8f7f4;
+    background: var(--app-surface-2, #f8f7f4);
 }
 
 
@@ -291,7 +291,7 @@
    ========================================================= */
 
 .save-btn {
-    background: #287c79;
+    background: var(--app-primary, #287c79);
 
     color: white;
 
@@ -326,7 +326,7 @@
 
     margin-right: 0.5rem;
 
-    border: 2px solid #e2e0da;
+    border: 2px solid var(--app-border, #e2e0da);
 
     border-top-color: white;
 

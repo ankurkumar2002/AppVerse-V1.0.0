@@ -15,7 +15,7 @@
 
   padding: 2rem;
 
-  color: #252a30;
+  color: var(--app-text-primary, #252a30);
 }
 
 
@@ -66,14 +66,14 @@
 
   font-weight: 700;
 
-  color: #252a30;
+  color: var(--app-text-primary, #252a30);
 }
 
 
 .page-header p {
   margin: 0.35rem 0 0;
 
-  color: #9ca3af;
+  color: var(--app-text-muted, #9ca3af);
 
   font-size: 0.95rem;
 }
@@ -95,10 +95,10 @@
    ========================================================= */
 
 .card {
-  background: #ffffff;
+  background: var(--app-surface, #ffffff);
 
   border:
-    1px solid #e2e0da;
+    1px solid var(--app-border, #e2e0da);
 
   border-radius: 18px;
 
@@ -117,7 +117,7 @@
   padding: 1.5rem 1.75rem;
 
   border-bottom:
-    1px solid #e2e0da;
+    1px solid var(--app-border, #e2e0da);
 }
 
 
@@ -128,14 +128,14 @@
 
   font-weight: 600;
 
-  color: #252a30;
+  color: var(--app-text-primary, #252a30);
 }
 
 
 .card-header p {
   margin: 0.35rem 0 0;
 
-  color: #9ca3af;
+  color: var(--app-text-muted, #9ca3af);
 
   font-size: 0.88rem;
 }
@@ -184,12 +184,12 @@
 
   font-weight: 600;
 
-  color: #59616a;
+  color: var(--app-text-secondary, #59616a);
 }
 
 
 .required {
-  color: #252a30;
+  color: var(--app-text-primary, #252a30);
 
   margin-left: 2px;
 }
@@ -209,14 +209,14 @@
 
   padding: 0.85rem 1rem;
 
-  background: #ffffff;
+  background: var(--app-surface, #ffffff);
 
   border:
-    1px solid #e2e0da;
+    1px solid var(--app-border, #e2e0da);
 
   border-radius: 10px;
 
-  color: #252a30;
+  color: var(--app-text-primary, #252a30);
 
   font-size: 0.95rem;
 
@@ -237,7 +237,7 @@
 
 .form-group input::placeholder,
 .form-group textarea::placeholder {
-  color: #6b7280;
+  color: var(--app-text-muted, #6b7280);
 }
 
 
@@ -250,7 +250,7 @@
 .form-group textarea:hover {
 
   border-color:
-    #e2e0da;
+    var(--app-border, #e2e0da);
 }
 
 
@@ -262,9 +262,9 @@
 .form-group select:focus,
 .form-group textarea:focus {
 
-  border-color: #e2e0da;
+  border-color: var(--app-border, #e2e0da);
 
-  background: #ffffff;
+  background: var(--app-surface, #ffffff);
 
   box-shadow:
     0 0 0 3px
@@ -286,9 +286,9 @@
 
 .form-group select option {
 
-  background: #ffffff;
+  background: var(--app-surface, #ffffff);
 
-  color: #252a30;
+  color: var(--app-text-primary, #252a30);
 }
 
 
@@ -312,12 +312,12 @@
 
 .form-group input:disabled {
 
-  background: #ffffff;
+  background: var(--app-surface, #ffffff);
 
-  color: #9ca3af;
+  color: var(--app-text-muted, #9ca3af);
 
   border-color:
-    #e2e0da;
+    var(--app-border, #e2e0da);
 
   cursor: not-allowed;
 
@@ -331,7 +331,7 @@
 
 .field-info {
 
-  color: #6b7280;
+  color: var(--app-text-muted, #6b7280);
 
   font-size: 0.76rem;
 }
@@ -343,7 +343,7 @@
 
 .error-message {
 
-  color: #b4232d;
+  color: var(--app-danger, #b4232d);
 
   font-size: 0.8rem;
 
@@ -392,7 +392,7 @@
   padding: 1.25rem 1.75rem;
 
   border-top:
-    1px solid #e2e0da;
+    1px solid var(--app-border, #e2e0da);
 }
 
 
@@ -402,7 +402,7 @@
 
 .required-info {
 
-  color: #6b7280;
+  color: var(--app-text-muted, #6b7280);
 
   font-size: 0.8rem;
 }
@@ -437,9 +437,9 @@
   border-radius: 10px;
 
   background:
-    #287c79;
+    var(--app-primary, #287c79);
 
-  color: #252a30;
+  color: var(--app-text-primary, #252a30);
 
   font-size: 0.9rem;
 
@@ -492,9 +492,9 @@
 
   border:
     2px solid
-    #e2e0da;
+    var(--app-border, #e2e0da);
 
-  border-top-color: #e2e0da;
+  border-top-color: var(--app-border, #e2e0da);
 
   border-radius: 50%;
 

@@ -1,19 +1,19 @@
 :host {
-  --dashboard-bg: #f4f3ef;
-  --dashboard-surface: #ffffff;
-  --dashboard-surface-hover: #f1f2f3;
+  --dashboard-bg: var(--app-bg, #f4f3ef);
+  --dashboard-surface: var(--app-surface, #ffffff);
+  --dashboard-surface-hover: var(--app-surface-2, #f1f2f3);
+  --dashboard-subtle: var(--app-surface-2, #f8f7f4);
+  --dashboard-border: var(--app-border, #e2e0da);
 
-  --dashboard-border: #e2e0da;
+  --text-primary: var(--app-text-primary, #252a30);
+  --text-secondary: var(--app-text-secondary, #4b535b);
+  --text-muted: var(--app-text-muted, #62686e);
 
-  --text-primary: #252a30;
-  --text-secondary: #4b535b;
-  --text-muted: #62686e;
+  --accent: var(--app-primary, #287c79);
+  --accent-light: var(--app-primary-hover, #216764);
+  --accent-dark: var(--app-primary-dark, #1b5553);
 
-  --accent: #287c79;
-  --accent-light: #216764;
-  --accent-dark: #1b5553;
-
-  --success: #287a45;
+  --success: var(--app-success, #287a45);
 
   display: block;
 }
@@ -513,7 +513,7 @@
 
   border-top: 1px solid var(--dashboard-border);
 
-  background: #f8f7f4;
+  background: var(--dashboard-subtle);
 }
 
 
@@ -567,7 +567,7 @@
   }
 
   &:hover {
-    color: white;
+    color: var(--app-primary-hover, #216764);
   }
 }
 
@@ -611,7 +611,7 @@
 
   border-radius: 10px;
 
-  background: #f8f7f4;
+  background: var(--dashboard-subtle);
 
   text-decoration: none;
 

@@ -48,7 +48,7 @@
   padding: 0.5rem 0.8rem;
   border: 1px solid var(--app-border-strong, #cfcdc5);
   border-radius: 6px;
-  background: var(--app-surface, #fff);
+  background: var(--app-surface, #ffffff);
   color: var(--app-text-secondary, #4b535b);
   font: inherit;
   font-size: 0.84rem;
@@ -56,7 +56,7 @@
   cursor: pointer;
   transition: border-color 150ms ease, background 150ms ease, color 150ms ease;
 }
-.change-password-button:hover { border-color: var(--app-primary, #287c79); background: var(--app-primary-soft, #eeede8); color: var(--app-primary, #287c79); }
+.change-password-button:hover { border-color: var(--app-primary, #287c79); background: var(--app-primary-soft, var(--app-surface-3, #eeede8)); color: var(--app-primary, #287c79); }
 .change-password-button:focus-visible { outline: 3px solid rgba(40, 124, 121, 0.2); outline-offset: 2px; }
 .change-password-button i { font-size: 0.85rem; }
 .profile-email { margin: 0.4rem 0 0; color: var(--app-text-secondary, #4b535b); font-size: 0.94rem; }
@@ -98,7 +98,7 @@
     box-sizing: border-box;
     border: 1px solid var(--app-border-strong, #cfcdc5) !important;
     border-radius: 6px !important;
-    background: var(--app-surface, #fff) !important;
+    background: var(--app-surface, #ffffff) !important;
     color: var(--app-text-primary, #252a30) !important;
     box-shadow: none !important;
     font-family: inherit;
@@ -107,7 +107,7 @@
   .p-inputtext { min-height: 46px; padding: 0.75rem 0.85rem; }
   .p-inputtextarea { display: block; min-height: 120px; padding: 0.8rem 0.85rem; resize: vertical; line-height: 1.5; }
   .p-inputtext[readonly], .p-inputtextarea[readonly] { background: var(--app-surface-2, #f8f7f4) !important; color: var(--app-text-secondary, #4b535b) !important; cursor: default; }
-  .p-inputtext::placeholder, .p-inputtextarea::placeholder { color: #858a8e !important; opacity: 1; }
+  .p-inputtext::placeholder, .p-inputtextarea::placeholder { color: var(--app-text-muted, #858a8e) !important; opacity: 1; }
   .p-dropdown { display: flex; min-height: 46px; align-items: center; }
   .p-dropdown .p-dropdown-label { display: flex; align-items: center; color: var(--app-text-primary, #252a30) !important; background: transparent !important; }
   .p-dropdown .p-dropdown-trigger { color: var(--app-text-secondary, #4b535b) !important; background: transparent !important; }

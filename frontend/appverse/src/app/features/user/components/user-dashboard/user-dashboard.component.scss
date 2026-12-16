@@ -10,26 +10,26 @@
 :host {
 
   --app-bg: #f4f3ef;
-  --app-bg-secondary: #f1f2f3;
+  --app-bg-secondary: var(--app-surface-2, #f1f2f3);
 
-  --card-bg: #ffffff;
-  --card-bg-hover: #f1f2f3;
+  --card-bg: var(--app-surface, #ffffff);
+  --card-bg-hover: var(--app-surface-2, #f1f2f3);
 
-  --border: #e2e0da;
-  --border-strong: #cfcdc5;
+  --border: var(--app-border, #e2e0da);
+  --border-strong: var(--app-border-strong, #cfcdc5);
 
-  --text-primary: #252a30;
-  --text-secondary: #4b535b;
-  --text-muted: #62686e;
+  --text-primary: var(--app-text-primary, #252a30);
+  --text-secondary: var(--app-text-secondary, #4b535b);
+  --text-muted: var(--app-text-muted, #62686e);
 
-  --purple: #287c79;
-  --purple-light: #216764;
-  --purple-dark: #1b5553;
+  --purple: var(--app-primary, #287c79);
+  --purple-light: var(--app-primary-hover, #216764);
+  --purple-dark: var(--app-primary-dark, #1b5553);
 
   --blue: #405a73;
 
   --hover-bg: rgba(40, 124, 121, 0.08);
-  --active-bg: #cfe9e5;
+  --active-bg: var(--app-primary-soft, #cfe9e5);
 
   --shadow:
     0 12px 35px rgba(0, 0, 0, 0.25);
@@ -71,7 +71,7 @@
 
   border-radius: 14px;
 
-  background: #ffffff;
+  background: var(--app-surface, #ffffff);
 
   overflow: hidden;
 
@@ -192,7 +192,7 @@
 
   border-radius: 12px;
 
-  background: #ffffff;
+  background: var(--app-surface, #ffffff);
 
   color: var(--text-primary);
 
@@ -216,7 +216,7 @@
   border-color:
     rgba(40, 124, 121, 0.35);
 
-  background: #f8f7f4;
+  background: var(--app-surface-2, #f8f7f4);
 
   box-shadow:
     0 10px 25px rgba(0, 0, 0, 0.20);
@@ -229,7 +229,7 @@
   border-color:
     rgba(40, 124, 121, 0.25);
 
-  background: #eeede8;
+  background: var(--app-surface-3, #eeede8);
 
 }
 
@@ -339,7 +339,7 @@
 
   border-radius: 14px;
 
-  background: #ffffff;
+  background: var(--app-surface, #ffffff);
 
 }
 
@@ -518,7 +518,7 @@
 
   overflow: hidden;
 
-  background: #ffffff;
+  background: var(--app-surface, #ffffff);
 
   cursor: pointer;
 
@@ -553,7 +553,7 @@
 
   height: 145px;
 
-  background: #f1f2f3;
+  background: var(--app-surface-2, #f1f2f3);
 
   border-bottom: 1px solid var(--border);
 
@@ -832,7 +832,7 @@
 
   border-radius: 10px;
 
-  background: #f8f7f4;
+  background: var(--app-surface-2, #f8f7f4);
 
   color: var(--text-secondary);
 

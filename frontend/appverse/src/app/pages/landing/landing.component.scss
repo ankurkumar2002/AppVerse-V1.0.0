@@ -1,21 +1,21 @@
 :host {
-  --background: #f4f3ef;
-  --background-secondary: #f1f2f3;
+  --background: var(--app-bg, #f4f3ef);
+  --background-secondary: var(--app-surface-2, #f1f2f3);
 
-  --surface: #ffffff;
+  --surface: var(--app-surface, #ffffff);
   --surface-hover: #f1f0ec;
 
-  --border: #e2e0da;
-  --border-strong: #cfcdc5;
+  --border: var(--app-border, #e2e0da);
+  --border-strong: var(--app-border-strong, #cfcdc5);
 
-  --text-primary: #252a30;
-  --text-secondary: #4b535b;
-  --text-muted: #62686e;
+  --text-primary: var(--app-text-primary, #252a30);
+  --text-secondary: var(--app-text-secondary, #4b535b);
+  --text-muted: var(--app-text-muted, #62686e);
 
-  --accent: #287c79;
-  --accent-light: #216764;
+  --accent: var(--app-primary, #287c79);
+  --accent-light: var(--app-primary-hover, #216764);
 
-  --success: #287a45;
+  --success: var(--app-success, #287a45);
 }
 
 
@@ -114,7 +114,7 @@
 
   padding: 0 46px;
 
-  background: #ffffff;
+  background: var(--app-surface, #ffffff);
 
   border-bottom: 1px solid var(--border);
 }
@@ -399,7 +399,7 @@
 
   border-radius: 8px;
 
-  background: #f8f7f4;
+  background: var(--app-surface-2, #f8f7f4);
 
   color: var(--text-primary);
 
@@ -416,7 +416,7 @@
 .secondary-button:hover {
   background: var(--surface-hover);
 
-  border-color: #e2e0da;
+  border-color: var(--app-border, #e2e0da);
 
   transform: translateY(-2px);
 }
@@ -555,7 +555,7 @@
 
   border-radius: 15px;
 
-  background: #ffffff;
+  background: var(--app-surface, #ffffff);
 
   box-shadow: 0 8px 24px rgba(34, 38, 43, 0.10);
 }
@@ -697,9 +697,9 @@
 
 
 .sidebar-item.active {
-  background: #cfe9e5;
+  background: var(--app-primary-soft, #cfe9e5);
 
-  color: #1b5553;
+  color: var(--app-primary-dark, #1b5553);
 }
 
 
@@ -766,7 +766,7 @@
 
   border-radius: 7px;
 
-  background: #f8f7f4;
+  background: var(--app-surface-2, #f8f7f4);
 
   color: var(--text-muted);
 
@@ -811,7 +811,7 @@
 
   border-radius: 10px;
 
-  background: #f8f7f4;
+  background: var(--app-surface-2, #f8f7f4);
 
   transition:
     background 0.2s ease,
@@ -854,28 +854,28 @@
 .app-icon.purple {
   background: rgba(40, 124, 121, 0.14);
 
-  color: #287c79;
+  color: var(--app-primary, #287c79);
 }
 
 
 .app-icon.blue {
-  background: #eeede8;
+  background: var(--app-surface-3, #eeede8);
 
-  color: #287c79;
+  color: var(--app-primary, #287c79);
 }
 
 
 .app-icon.green {
-  background: #eeede8;
+  background: var(--app-surface-3, #eeede8);
 
-  color: #287c79;
+  color: var(--app-primary, #287c79);
 }
 
 
 .app-icon.orange {
-  background: #eeede8;
+  background: var(--app-surface-3, #eeede8);
 
-  color: #287c79;
+  color: var(--app-primary, #287c79);
 }
 
 
@@ -933,7 +933,7 @@
 
   border-radius: 10px;
 
-  background: #ffffff;
+  background: var(--app-surface, #ffffff);
 
   box-shadow: 0 4px 12px rgba(34, 38, 43, 0.10);
 }
