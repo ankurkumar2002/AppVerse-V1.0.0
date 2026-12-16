@@ -3,20 +3,20 @@
   width: 100%;
 
   --app-bg: #f4f3ef;
-  --card-bg: #ffffff;
-  --card-bg-secondary: #f1f2f3;
-  --border: #e2e0da;
+  --card-bg: var(--app-surface, #ffffff);
+  --card-bg-secondary: var(--app-surface-2, #f1f2f3);
+  --border: var(--app-border, #e2e0da);
 
-  --text-primary: #252a30;
-  --text-secondary: #4b535b;
-  --text-muted: #62686e;
+  --text-primary: var(--app-text-primary, #252a30);
+  --text-secondary: var(--app-text-secondary, #4b535b);
+  --text-muted: var(--app-text-muted, #62686e);
 
-  --purple: #287c79;
-  --purple-light: #216764;
-  --purple-dark: #1b5553;
+  --purple: var(--app-primary, #287c79);
+  --purple-light: var(--app-primary-hover, #216764);
+  --purple-dark: var(--app-primary-dark, #1b5553);
 
   --hover-bg: rgba(40, 124, 121, 0.09);
-  --active-bg: #cfe9e5;
+  --active-bg: var(--app-primary-soft, #cfe9e5);
 }
 
 .create-app-container {
@@ -24,7 +24,7 @@
   box-sizing: border-box;
   padding: 30px;
   background:
-    #f4f3ef;
+    var(--app-bg, #f4f3ef);
   color: var(--text-primary);
 }
 
@@ -82,7 +82,7 @@
   padding: 24px;
 
   background:
-    #ffffff;
+    var(--app-surface, #ffffff);
 
   border: 1px solid var(--border);
   border-radius: 16px;
@@ -222,14 +222,14 @@
 }
 
 .required-badge {
-  color: #59616a;
+  color: var(--app-text-secondary, #59616a);
   background: rgba(40, 124, 121, 0.13);
   border: 1px solid rgba(40, 124, 121, 0.2);
 }
 
 .optional-badge {
   color: var(--text-muted);
-  background: #f8f7f4;
+  background: var(--app-surface-2, #f8f7f4);
   border: 1px solid var(--border);
 }
 
@@ -249,7 +249,7 @@
   border-radius: 12px;
 
   background:
-    #f4f3ef;
+    var(--app-bg, #f4f3ef);
 
   overflow: hidden;
   box-sizing: border-box;
@@ -311,9 +311,9 @@
 .upload-screenshots-button {
   color: var(--text-secondary) !important;
 
-  border-color: #e2e0da !important;
+  border-color: var(--app-border, #e2e0da) !important;
 
-  background: #f8f7f4 !important;
+  background: var(--app-surface-2, #f8f7f4) !important;
 
   font-size: 12px !important;
 }
@@ -361,7 +361,7 @@
 
   padding: 8px;
 
-  background: #f8f7f4;
+  background: var(--app-surface-2, #f8f7f4);
 
   border: 1px solid var(--border);
   border-radius: 9px;
@@ -381,7 +381,7 @@
 
   border-radius: 6px;
 
-  background: #ffffff;
+  background: var(--app-surface, #ffffff);
 }
 
 .screenshot-preview img {
@@ -432,7 +432,7 @@
 }
 
 .remove-file-button:hover {
-  color: #252a30 !important;
+  color: var(--app-text-primary, #252a30) !important;
   background: rgba(248, 113, 113, 0.08) !important;
 }
 
@@ -468,7 +468,7 @@
   min-width: 0;
 
   background:
-    #ffffff;
+    var(--app-surface, #ffffff);
 
   border: 1px solid rgba(40, 124, 121, 0.16);
   border-radius: 16px;
@@ -496,7 +496,7 @@
   border-radius: 13px;
 
   background:
-    #287c79;
+    var(--app-primary, #287c79);
 
   border: 1px solid rgba(40, 124, 121, 0.2);
 }
@@ -652,7 +652,7 @@
 .cancel-button:hover {
   color: var(--text-primary) !important;
 
-  background: #f8f7f4 !important;
+  background: var(--app-surface-2, #f8f7f4) !important;
 }
 
 .create-button {
@@ -715,7 +715,7 @@
 }
 
 :host ::ng-deep .mat-mdc-form-field .mat-mdc-form-field-error {
-  color: #b4232d;
+  color: var(--app-danger, #b4232d);
 }
 
 :host ::ng-deep .mat-mdc-select-value {
@@ -732,7 +732,7 @@
 }
 
 :host ::ng-deep .appverse-select-panel {
-  background: #ffffff !important;
+  background: var(--app-surface, #ffffff) !important;
 }
 
 :host ::ng-deep .appverse-select-panel .mat-mdc-option {
@@ -794,7 +794,7 @@
 
 .section-icon {
   border-radius: 8px;
-  background: #e8f3f0;
+  background: var(--app-hover, #e8f3f0);
 }
 
 .section-header h2 {
@@ -815,7 +815,7 @@
 
 .media-upload-card {
   padding: 16px;
-  background: #fbfaf8;
+  background: var(--app-surface-2, #fbfaf8);
   border-radius: 10px;
 }
 
@@ -829,14 +829,14 @@
 }
 
 .required-badge {
-  color: #1b5553;
+  color: var(--app-primary-dark, #1b5553);
 }
 
 .thumbnail-upload-area {
   min-height: 205px;
   padding: 16px;
-  background: #f7f8f6;
-  border-color: #b8d6d0;
+  background: var(--app-surface-2, #f7f8f6);
+  border-color: var(--app-border-strong, #b8d6d0);
 }
 
 .upload-placeholder strong,
@@ -873,7 +873,7 @@
   width: 42px;
   height: 42px;
   margin-bottom: 14px;
-  background: #e8f3f0;
+  background: var(--app-hover, #e8f3f0);
   border: 0;
   border-radius: 8px;
 }
@@ -911,14 +911,14 @@
 }
 
 .tip-box {
-  background: #f7f8f6;
-  border-color: #dbe6e2;
+  background: var(--app-surface-2, #f7f8f6);
+  border-color: var(--app-border, #dbe6e2);
 }
 
 :host ::ng-deep .mat-mdc-form-field {
-  --mdc-outlined-text-field-container-color: #ffffff;
-  --mdc-outlined-text-field-outline-color: #c9ccc9;
-  --mdc-outlined-text-field-hover-outline-color: #7ba9a3;
+  --mdc-outlined-text-field-container-color: var(--app-surface, #ffffff);
+  --mdc-outlined-text-field-outline-color: var(--app-border-strong, #c9ccc9);
+  --mdc-outlined-text-field-hover-outline-color: var(--app-primary-hover, #7ba9a3);
   --mdc-outlined-text-field-focus-outline-color: var(--purple);
 }
 
@@ -1046,7 +1046,7 @@
 
 .form-panel form {
   overflow: hidden;
-  background: #ffffff;
+  background: var(--app-surface, #ffffff);
   border: 1px solid var(--border);
   border-radius: 10px;
 }
@@ -1100,12 +1100,12 @@
 }
 
 .media-upload-card {
-  background: #ffffff;
+  background: var(--app-surface, #ffffff);
   border-radius: 8px;
 }
 
 .thumbnail-upload-area {
-  background: #fbfaf8;
+  background: var(--app-surface-2, #fbfaf8);
 }
 
 .form-actions {

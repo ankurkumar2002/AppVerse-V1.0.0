@@ -13,7 +13,7 @@
   padding: 1.5rem 2rem;
   box-sizing: border-box;
 
-  color: #252a30;
+  color: var(--app-text-primary, #252a30);
 }
 
 
@@ -31,13 +31,13 @@
     font-size: 2rem;
     font-weight: 700;
 
-    color: #252a30;
+    color: var(--app-text-primary, #252a30);
   }
 
   p {
     margin: 0.45rem 0 0;
 
-    color: #9ca3af;
+    color: var(--app-text-muted, #9ca3af);
 
     font-size: 0.95rem;
   }
@@ -60,9 +60,9 @@
    ========================================================= */
 
 .card {
-  background: #ffffff;
+  background: var(--app-surface, #ffffff);
 
-  border: 1px solid #e2e0da;
+  border: 1px solid var(--app-border, #e2e0da);
 
   border-radius: 18px;
 
@@ -87,7 +87,7 @@
   padding: 1.5rem 1.75rem;
 
   border-bottom:
-    1px solid #e2e0da;
+    1px solid var(--app-border, #e2e0da);
 
   h2 {
     margin: 0;
@@ -96,13 +96,13 @@
 
     font-weight: 600;
 
-    color: #252a30;
+    color: var(--app-text-primary, #252a30);
   }
 
   p {
     margin: 0.3rem 0 0;
 
-    color: #9ca3af;
+    color: var(--app-text-muted, #9ca3af);
 
     font-size: 0.88rem;
   }
@@ -179,7 +179,7 @@
 
   font-weight: 600;
 
-  color: #59616a;
+  color: var(--app-text-secondary, #59616a);
 }
 
 
@@ -194,14 +194,14 @@
 
   padding: 0.85rem 1rem;
 
-  background: #ffffff;
+  background: var(--app-surface, #ffffff);
 
   border:
-    1px solid #e2e0da;
+    1px solid var(--app-border, #e2e0da);
 
   border-radius: 10px;
 
-  color: #252a30;
+  color: var(--app-text-primary, #252a30);
 
   font-size: 0.95rem;
 
@@ -215,20 +215,20 @@
 
 
 .form-group input::placeholder {
-  color: #6b7280;
+  color: var(--app-text-muted, #6b7280);
 }
 
 
 .form-group input:hover {
   border-color:
-    #e2e0da;
+    var(--app-border, #e2e0da);
 }
 
 
 .form-group input:focus {
-  border-color: #e2e0da;
+  border-color: var(--app-border, #e2e0da);
 
-  background: #ffffff;
+  background: var(--app-surface, #ffffff);
 
   box-shadow:
     0 0 0 3px
@@ -257,7 +257,7 @@
    ========================================================= */
 
 .error-message {
-  color: #b4232d;
+  color: var(--app-danger, #b4232d);
 
   font-size: 0.8rem;
 
@@ -281,7 +281,7 @@
   padding: 1.25rem 1.75rem;
 
   border-top:
-    1px solid #e2e0da;
+    1px solid var(--app-border, #e2e0da);
 }
 
 
@@ -317,15 +317,15 @@
 
 .cancel-btn {
   background:
-    #f8f7f4;
+    var(--app-surface-2, #f8f7f4);
 
-  color: #59616a;
+  color: var(--app-text-secondary, #59616a);
 }
 
 
 .cancel-btn:hover:not(:disabled) {
   background:
-    #f8f7f4;
+    var(--app-surface-2, #f8f7f4);
 
   transform: translateY(-1px);
 }
@@ -352,9 +352,9 @@
   min-width: 130px;
 
   background:
-    #287c79;
+    var(--app-primary, #287c79);
 
-  color: #252a30;
+  color: var(--app-text-primary, #252a30);
 
   box-shadow:
     0 5px 14px
@@ -396,9 +396,9 @@
 
   border:
     2px solid
-    #e2e0da;
+    var(--app-border, #e2e0da);
 
-  border-top-color: #e2e0da;
+  border-top-color: var(--app-border, #e2e0da);
 
   border-radius: 50%;
 

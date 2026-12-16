@@ -11,6 +11,7 @@ import { Subject, takeUntil } from 'rxjs';
 import { getKeycloak } from '../../core/auth/keycloak';
 import { DeveloperResponse } from '../../features/developer/models/developer-response';
 import { DeveloperService } from '../../features/developer/services/developer.service';
+import { ThemeControlComponent } from '../../shared/theme-control/theme-control.component';
 
 
 
@@ -25,7 +26,8 @@ import { DeveloperService } from '../../features/developer/services/developer.se
     MatListModule,
     MatIconModule,
     MatButtonModule,
-    MatTooltipModule
+    MatTooltipModule,
+    ThemeControlComponent
   ],
   templateUrl: './layout.component.html',
   styleUrls: ['./layout.component.scss']

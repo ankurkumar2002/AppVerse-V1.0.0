@@ -6,6 +6,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { MatMenuModule } from '@angular/material/menu';
 import { AuthService } from '../../core/services/auth/auth.service';
+import { ThemeControlComponent } from '../../shared/theme-control/theme-control.component';
 
 @Component({
   selector: 'app-landing',
@@ -16,22 +17,16 @@ import { AuthService } from '../../core/services/auth/auth.service';
     MatToolbarModule,
     MatIconModule,
     MatButtonModule,
-    MatMenuModule
+    MatMenuModule,
+    ThemeControlComponent
   ],
   templateUrl: './landing.component.html',
   styleUrls: ['./landing.component.scss']
 })
 export class LandingComponent {
-  isDarkMode = true;
-
   constructor(private authService: AuthService) {
   console.log('Landing loaded');
 }
-
-  toggleTheme(): void {
-    this.isDarkMode = !this.isDarkMode;
-    document.body.classList.toggle('light-theme', !this.isDarkMode);
-  }
 
   login(role: 'user' | 'developer') {
     this.authService.login(role);

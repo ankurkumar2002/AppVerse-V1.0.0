@@ -67,6 +67,351 @@
   --app-toolbar-height: 70px;
 }
 
+html[data-theme='dark'] {
+  color-scheme: dark;
+  --app-bg: #171c21;
+  --app-surface: #20272e;
+  --app-surface-2: #252e36;
+  --app-surface-3: #303a43;
+  --app-border: #3b454e;
+  --app-border-strong: #53606b;
+  --app-text-primary: #edf1f3;
+  --app-text-secondary: #c0c9ce;
+  --app-text-muted: #98a4ab;
+  --app-primary: #67b7ad;
+  --app-primary-hover: #80c8be;
+  --app-primary-soft: #293c3b;
+  --app-success: #7bc795;
+  --app-danger: #ff8585;
+  --app-hover: #303940;
+}
+
+html[data-theme='dark'] body {
+  background: var(--app-bg);
+  color: var(--app-text-primary);
+}
+
+/* Shared aliases used by feature components for cards, forms, and page shells. */
+html[data-theme='dark'] app-root * {
+  --app-bg: #171c21 !important;
+  --app-bg-secondary: #20272e !important;
+  --background: #171c21 !important;
+  --background-secondary: #20272e !important;
+  --surface: #20272e !important;
+  --surface-hover: #303940 !important;
+  --card-bg: #20272e !important;
+  --card-bg-secondary: #252e36 !important;
+  --card-bg-hover: #303940 !important;
+  --sidebar-bg: #20272e !important;
+  --toolbar-bg: #20272e !important;
+  --border: #3b454e !important;
+  --border-strong: #53606b !important;
+  --text-primary: #edf1f3 !important;
+  --text-secondary: #c0c9ce !important;
+  --text-muted: #98a4ab !important;
+  --primary: #67b7ad !important;
+  --accent: #67b7ad !important;
+  --accent-light: #80c8be !important;
+  --blue: #80aee8 !important;
+  --success: #7bc795 !important;
+  --purple: #67b7ad !important;
+  --purple-light: #80c8be !important;
+  --purple-dark: #a1ddd5 !important;
+  --app-primary-dark: #a1ddd5 !important;
+  --app-danger-soft: #3a2529 !important;
+  --mdc-outlined-text-field-container-color: #252e36;
+  --mdc-outlined-text-field-input-text-color: #edf1f3;
+  --mdc-outlined-text-field-label-text-color: #98a4ab;
+  --mdc-outlined-text-field-outline-color: #53606b;
+  --hover-bg: #303940 !important;
+  --active-bg: #293c3b !important;
+  --selected: #303a43 !important;
+}
+
+/* The feature layouts keep local aliases for their light palette. Override
+   those aliases at their content roots so all nested screens follow the theme. */
+html[data-theme='dark'] app-user-layout .layout-container,
+html[data-theme='dark'] app-layout .layout-container,
+html[data-theme='dark'] app-about .layout-container,
+html[data-theme='dark'] app-contact .layout-container {
+  --app-bg: #171c21;
+  --app-bg-secondary: #20272e;
+  --sidebar-bg: #20272e;
+  --toolbar-bg: #20272e;
+  --card-bg: #20272e;
+  --border: #3b454e;
+  --text-primary: #edf1f3;
+  --text-secondary: #c0c9ce;
+  --text-muted: #98a4ab;
+  --purple: #67b7ad;
+  --purple-light: #80c8be;
+  --purple-dark: #a1ddd5;
+  --hover-bg: #303940;
+  --active-bg: #293c3b;
+  background: var(--app-bg);
+  color: var(--text-primary);
+}
+
+html[data-theme='dark'] app-landing .landing-container {
+  --background: #171c21;
+  --background-secondary: #20272e;
+  --surface: #20272e;
+  --surface-hover: #303940;
+  --border: #3b454e;
+  --border-strong: #53606b;
+  --text-primary: #edf1f3;
+  --text-secondary: #c0c9ce;
+  --text-muted: #98a4ab;
+  --accent: #67b7ad;
+  --accent-light: #80c8be;
+  --success: #7bc795;
+  background: var(--background);
+  color: var(--text-primary);
+}
+
+html[data-theme='dark'] app-landing .toolbar,
+html[data-theme='dark'] .layout-toolbar,
+html[data-theme='dark'] .layout-sidenav {
+  background: var(--app-surface) !important;
+  color: var(--app-text-primary) !important;
+  border-color: var(--app-border) !important;
+}
+
+html[data-theme='dark'] .layout-container .custom-list-item,
+html[data-theme='dark'] .layout-container .section-title,
+html[data-theme='dark'] .layout-container .profile-info,
+html[data-theme='dark'] .layout-container .toolbar-heading {
+  color: var(--app-text-primary);
+}
+
+html[data-theme='dark'] .layout-container .main-content,
+html[data-theme='dark'] .layout-container .layout-content {
+  background: var(--app-bg);
+  color: var(--app-text-primary);
+}
+
+html[data-theme='dark'] .mat-mdc-menu-panel,
+html[data-theme='dark'] .mat-mdc-select-panel,
+html[data-theme='dark'] .p-select-overlay,
+html[data-theme='dark'] .p-select-overlay .p-select-list-container,
+html[data-theme='dark'] .p-select-overlay .p-select-list,
+html[data-theme='dark'] .p-select-overlay .p-select-option,
+html[data-theme='dark'] .cdk-overlay-container .mat-mdc-option,
+html[data-theme='dark'] .cdk-overlay-container .mat-mdc-select-panel,
+html[data-theme='dark'] .cdk-overlay-container .mat-mdc-select-panel .mdc-list,
+html[data-theme='dark'] .cdk-overlay-container .mat-mdc-select-panel .mat-mdc-optgroup {
+  background-color: var(--app-surface-2) !important;
+  color: var(--app-text-primary) !important;
+  border-color: var(--app-border) !important;
+}
+
+html[data-theme='dark'] .mat-mdc-menu-item:hover,
+html[data-theme='dark'] .mat-mdc-option:hover:not(.mdc-list-item--disabled),
+html[data-theme='dark'] .mat-mdc-option.mat-mdc-option-active,
+html[data-theme='dark'] .p-select-overlay .p-select-option:not(.p-disabled):hover {
+  background-color: var(--app-hover) !important;
+  color: var(--app-text-primary) !important;
+}
+
+html[data-theme='dark'] .p-select-overlay .p-select-option-selected,
+html[data-theme='dark'] .p-select-overlay .p-select-option[aria-selected='true'],
+html[data-theme='dark'] .cdk-overlay-container .mat-mdc-option.mdc-list-item--selected {
+  background-color: var(--app-surface-3) !important;
+  color: var(--app-text-primary) !important;
+}
+
+html[data-theme='dark'] .cdk-overlay-container .mdc-list-item__primary-text,
+html[data-theme='dark'] .mat-mdc-menu-item {
+  color: var(--app-text-primary) !important;
+}
+
+html[data-theme='dark'] input,
+html[data-theme='dark'] textarea,
+html[data-theme='dark'] select {
+  background-color: var(--app-surface-2);
+  color: var(--app-text-primary);
+  border-color: var(--app-border-strong);
+}
+
+html[data-theme='dark'] app-root .card,
+html[data-theme='dark'] app-root .panel,
+html[data-theme='dark'] app-root .content-card,
+html[data-theme='dark'] app-root .form-card,
+html[data-theme='dark'] app-root .dashboard-card,
+html[data-theme='dark'] app-root .table-container,
+html[data-theme='dark'] app-root mat-card {
+  background-color: var(--app-surface) !important;
+  color: var(--app-text-primary);
+  border-color: var(--app-border) !important;
+}
+
+html[data-theme='dark'] app-root table,
+html[data-theme='dark'] app-root th,
+html[data-theme='dark'] app-root td {
+  color: var(--app-text-primary);
+  border-color: var(--app-border);
+}
+
+/* Feature screens that still contain legacy literal light colors. */
+html[data-theme='dark'] app-root .app-detail-page,
+html[data-theme='dark'] app-root .application-container,
+html[data-theme='dark'] app-root .edit-profile-page,
+html[data-theme='dark'] app-root .cart-page,
+html[data-theme='dark'] app-root .cart-container,
+html[data-theme='dark'] app-root .order-list-page,
+html[data-theme='dark'] app-root .orders-page,
+html[data-theme='dark'] app-root .apps-page,
+html[data-theme='dark'] app-root .app-list-page,
+html[data-theme='dark'] app-root .profile-completion-page,
+html[data-theme='dark'] app-root .profile-page-container,
+html[data-theme='dark'] app-root .dashboard-container,
+html[data-theme='dark'] app-root [class$='-page'] {
+  background: var(--app-bg) !important;
+  color: var(--app-text-primary) !important;
+}
+
+html[data-theme='dark'] app-root [class*='-card'],
+html[data-theme='dark'] app-root [class$='Card'],
+html[data-theme='dark'] app-root .hero-card,
+html[data-theme='dark'] app-root .detail-card,
+html[data-theme='dark'] app-root .form-section,
+html[data-theme='dark'] app-root .application-card,
+html[data-theme='dark'] app-root .order-card {
+  background-color: var(--app-surface) !important;
+  color: var(--app-text-primary) !important;
+  border-color: var(--app-border) !important;
+}
+
+html[data-theme='dark'] app-root [class*='-toolbar'],
+html[data-theme='dark'] app-root .table-wrapper,
+html[data-theme='dark'] app-root .table-container,
+html[data-theme='dark'] app-root .thumbnail-wrapper,
+html[data-theme='dark'] app-root .screenshot-wrapper,
+html[data-theme='dark'] app-root .detail-item,
+html[data-theme='dark'] app-root .chip,
+html[data-theme='dark'] app-root .profile-footer,
+html[data-theme='dark'] app-root .action-card,
+html[data-theme='dark'] app-root .stat-card {
+  background-color: var(--app-surface-2) !important;
+  color: var(--app-text-primary) !important;
+  border-color: var(--app-border) !important;
+}
+
+html[data-theme='dark'] app-root .app-detail-page *,
+html[data-theme='dark'] app-root .edit-profile-page *,
+html[data-theme='dark'] app-root .edit-profile-dialog *,
+html[data-theme='dark'] app-root .profile-completion-page * {
+  color: var(--app-text-primary);
+}
+
+html[data-theme='dark'] app-root .app-detail-page a,
+html[data-theme='dark'] app-root .edit-profile-page .page-eyebrow,
+html[data-theme='dark'] app-root .edit-profile-page .save-btn,
+html[data-theme='dark'] app-root .edit-profile-dialog .save-btn {
+  color: var(--app-primary-hover) !important;
+}
+
+html[data-theme='dark'] app-root .app-detail-page .back-button,
+html[data-theme='dark'] app-root .app-detail-page .cart-button,
+html[data-theme='dark'] app-root .app-detail-page .secondary-button {
+  background: var(--app-surface-2) !important;
+  border-color: var(--app-border) !important;
+  color: var(--app-text-primary) !important;
+}
+
+html[data-theme='dark'] app-root .app-detail-page .primary-button {
+  background: var(--app-primary) !important;
+  border-color: var(--app-primary) !important;
+  color: #102321 !important;
+}
+
+html[data-theme='dark'] app-root [class$='-page'] h1,
+html[data-theme='dark'] app-root [class$='-page'] h2,
+html[data-theme='dark'] app-root [class$='-page'] h3,
+html[data-theme='dark'] app-root [class$='-page'] p,
+html[data-theme='dark'] app-root [class$='-page'] label,
+html[data-theme='dark'] app-root .profile-page-container h1,
+html[data-theme='dark'] app-root .profile-page-container h2,
+html[data-theme='dark'] app-root .profile-page-container h3,
+html[data-theme='dark'] app-root .profile-page-container p,
+html[data-theme='dark'] app-root .profile-page-container label,
+html[data-theme='dark'] app-root .dashboard-container h1,
+html[data-theme='dark'] app-root .dashboard-container h2,
+html[data-theme='dark'] app-root .dashboard-container h3,
+html[data-theme='dark'] app-root .dashboard-container p,
+html[data-theme='dark'] app-root .dashboard-container label,
+html[data-theme='dark'] app-root .application-container h1,
+html[data-theme='dark'] app-root .application-container h2,
+html[data-theme='dark'] app-root .application-container h3,
+html[data-theme='dark'] app-root .application-container p,
+html[data-theme='dark'] app-root .application-container label {
+  color: var(--app-text-primary);
+}
+
+html[data-theme='dark'] app-root [class$='-page'] p,
+html[data-theme='dark'] app-root .profile-page-container p,
+html[data-theme='dark'] app-root .dashboard-container p,
+html[data-theme='dark'] app-root .application-container p {
+  color: var(--app-text-secondary);
+}
+
+html[data-theme='dark'] app-root .edit-profile-page .save-btn,
+html[data-theme='dark'] app-root .edit-profile-dialog .save-btn {
+  background: var(--app-primary) !important;
+  border-color: var(--app-primary) !important;
+  color: #102321 !important;
+}
+
+html[data-theme='dark'] app-root .edit-profile-page .error-message,
+html[data-theme='dark'] app-root .edit-profile-dialog .error-message {
+  color: var(--app-danger) !important;
+}
+
+/* Light accent fills need dark foreground text for readable contrast. */
+html[data-theme='dark'] app-root button[class*='primary'],
+html[data-theme='dark'] app-root a[class*='primary'],
+html[data-theme='dark'] app-root button[class*='save'],
+html[data-theme='dark'] app-root button[class*='create'],
+html[data-theme='dark'] app-root button[class*='submit'],
+html[data-theme='dark'] app-root button[class*='checkout'],
+html[data-theme='dark'] app-root button[class*='profile'],
+html[data-theme='dark'] app-root button[class*='cart-btn'],
+html[data-theme='dark'] app-root button[class*='go-to-cart'],
+html[data-theme='dark'] app-root button[class*='confirm-submit'],
+html[data-theme='dark'] app-root .mat-mdc-raised-button,
+html[data-theme='dark'] app-root .mat-mdc-unelevated-button,
+html[data-theme='dark'] app-root .p-button:not(.p-button-text) {
+  color: #102321 !important;
+}
+
+html[data-theme='dark'] app-root .profile-avatar,
+html[data-theme='dark'] app-root .profile-pic,
+html[data-theme='dark'] app-root .avatar-initials,
+html[data-theme='dark'] app-root .edit-btn,
+html[data-theme='dark'] app-root .free-badge,
+html[data-theme='dark'] app-root .cart-count,
+html[data-theme='dark'] app-root .category-badge {
+  color: #102321 !important;
+}
+
+html[data-theme='dark'] input,
+html[data-theme='dark'] textarea,
+html[data-theme='dark'] select {
+  background-color: var(--app-surface-2) !important;
+  color: var(--app-text-primary) !important;
+  border-color: var(--app-border-strong) !important;
+}
+
+html[data-theme='dark'] input::placeholder,
+html[data-theme='dark'] textarea::placeholder {
+  color: var(--app-text-muted) !important;
+}
+
+html[data-theme='dark'] input::placeholder,
+html[data-theme='dark'] textarea::placeholder {
+  color: var(--app-text-muted);
+}
+
 /* =========================================================
    GLOBAL RESET
    ========================================================= */

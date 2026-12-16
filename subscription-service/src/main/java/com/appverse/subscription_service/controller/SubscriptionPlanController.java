@@ -1,6 +1,8 @@
 package com.appverse.subscription_service.controller;
 
 import com.appverse.subscription_service.dto.InternalPlanCreationRequest;
+import com.appverse.subscription_service.dto.SubscriptionAccessResponseDTO;
+import com.appverse.subscription_service.dto.SubscriptionCheckRequest;
 import com.appverse.subscription_service.dto.SubscriptionPlanRequest;
 import com.appverse.subscription_service.dto.SubscriptionPlanResponse;
 import com.appverse.subscription_service.services.SubscriptionPlanService;
@@ -30,8 +32,7 @@ public class SubscriptionPlanController {
         log.info("Creating subscription plan for app={}, developer={}",
                 request.applicationId(), request.developerId());
 
-        SubscriptionPlanResponse response =
-                subscriptionPlanService.createDeveloperPlan(request);
+        SubscriptionPlanResponse response = subscriptionPlanService.createDeveloperPlan(request);
 
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
@@ -56,7 +57,6 @@ public class SubscriptionPlanController {
             @PathVariable String applicationId) {
 
         return ResponseEntity.ok(
-                subscriptionPlanService.getPlansByApplicationId(applicationId)
-        );
+                subscriptionPlanService.getPlansByApplicationId(applicationId));
     }
 }

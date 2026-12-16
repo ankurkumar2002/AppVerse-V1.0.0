@@ -10,27 +10,27 @@
 
     --app-bg: #f4f3ef;
 
-    --card-bg: #ffffff;
+    --card-bg: var(--app-surface, #ffffff);
 
-    --card-bg-secondary: #f1f2f3;
+    --card-bg-secondary: var(--app-surface-2, #f1f2f3);
 
-    --border: #e2e0da;
+    --border: var(--app-border, #e2e0da);
 
-    --text-primary: #252a30;
+    --text-primary: var(--app-text-primary, #252a30);
 
-    --text-secondary: #4b535b;
+    --text-secondary: var(--app-text-secondary, #4b535b);
 
-    --text-muted: #62686e;
+    --text-muted: var(--app-text-muted, #62686e);
 
-    --purple: #287c79;
+    --purple: var(--app-primary, #287c79);
 
-    --purple-light: #216764;
+    --purple-light: var(--app-primary-hover, #216764);
 
-    --purple-dark: #1b5553;
+    --purple-dark: var(--app-primary-dark, #1b5553);
 
     --hover-bg: rgba(40, 124, 121, 0.09);
 
-    --active-bg: #cfe9e5;
+    --active-bg: var(--app-primary-soft, #cfe9e5);
 
 }
 
@@ -180,7 +180,7 @@
     align-items: center;
     justify-content: center;
 
-    background: #287c79;
+    background: var(--app-primary, #287c79);
 
     color: #ffffff;
 
@@ -372,7 +372,7 @@
 
 .password-btn {
 
-    background: #f8f7f4;
+    background: var(--app-surface-2, #f8f7f4);
 
     color: var(--text-secondary);
 
@@ -470,7 +470,7 @@
 
     background: rgba(16, 185, 129, 0.10);
 
-    color: #287a45;
+    color: var(--app-success, #287a45);
 
 }
 
@@ -479,7 +479,7 @@
 
     background: rgba(16, 185, 129, 0.10);
 
-    color: #287a45;
+    color: var(--app-success, #287a45);
 
 }
 
@@ -488,7 +488,7 @@
 
     background: rgba(245, 158, 11, 0.10);
 
-    color: #252a30;
+    color: var(--app-text-primary, #252a30);
 
 }
 
@@ -701,14 +701,14 @@
 
 .success-text {
 
-    color: #287a45 !important;
+    color: var(--app-success, #287a45) !important;
 
 }
 
 
 .warning-text {
 
-    color: #252a30 !important;
+    color: var(--app-text-primary, #252a30) !important;
 
 }
 
@@ -909,7 +909,7 @@
 
     height: 38px;
 
-    border: 3px solid #e2e0da;
+    border: 3px solid var(--app-border, #e2e0da);
 
     border-top-color: var(--purple);
 

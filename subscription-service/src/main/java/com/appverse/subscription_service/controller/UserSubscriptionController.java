@@ -2,6 +2,7 @@ package com.appverse.subscription_service.controller;
 
 import com.appverse.subscription_service.dto.CancelSubscriptionRequest;
 import com.appverse.subscription_service.dto.CreateUserSubscriptionRequest;
+import com.appverse.subscription_service.dto.SubscriptionAccessResponseDTO;
 import com.appverse.subscription_service.dto.SubscriptionCheckRequest;
 import com.appverse.subscription_service.dto.UserSubscriptionResponse;
 import com.appverse.subscription_service.services.UserSubscriptionService;
@@ -10,6 +11,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.*;
@@ -61,8 +63,8 @@ public class UserSubscriptionController {
     }
 
     @GetMapping("/checksubscription")
-    public ResponseEntity<Boolean> checkSubscriptionStatus(@RequestBody SubscriptionCheckRequest request){
-        
-        return null;
+    @PreAuthorize("hasAuthority('SCOPE_internal')")
+    public ResponseEntity<SubscriptionAccessResponseDTO> checkSubscriptionStatus(@RequestBody SubscriptionCheckRequest request){
+        return ResponseEntity.ok(userSubscriptionService.checkSubscriptionStatus(request));
     }
 }

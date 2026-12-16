@@ -20,7 +20,7 @@
 
     box-sizing: border-box;
 
-    color: #252a30;
+    color: var(--app-text-primary, #252a30);
 }
 
 
@@ -32,9 +32,9 @@
     width: 100%;
     max-width: 520px;
 
-    background: #ffffff;
+    background: var(--app-surface, #ffffff);
 
-    border: 1px solid #e2e0da;
+    border: 1px solid var(--app-border, #e2e0da);
 
     border-radius: 20px;
 
@@ -57,7 +57,7 @@
 
     padding: 2rem;
 
-    border-bottom: 1px solid #e2e0da;
+    border-bottom: 1px solid var(--app-border, #e2e0da);
 }
 
 
@@ -105,14 +105,14 @@
 
     font-weight: 700;
 
-    color: #252a30;
+    color: var(--app-text-primary, #252a30);
 }
 
 
 .completion-header p {
     margin: 0.4rem 0 0;
 
-    color: #9ca3af;
+    color: var(--app-text-muted, #9ca3af);
 
     font-size: 0.9rem;
 
@@ -153,7 +153,7 @@
 
     font-weight: 600;
 
-    color: #59616a;
+    color: var(--app-text-secondary, #59616a);
 }
 
 
@@ -168,13 +168,13 @@
 
     padding: 0.9rem 1rem;
 
-    background: #ffffff;
+    background: var(--app-surface, #ffffff);
 
-    border: 1px solid #e2e0da;
+    border: 1px solid var(--app-border, #e2e0da);
 
     border-radius: 10px;
 
-    color: #252a30;
+    color: var(--app-text-primary, #252a30);
 
     font-size: 0.95rem;
 
@@ -188,19 +188,19 @@
 
 
 .form-group input::placeholder {
-    color: #6b7280;
+    color: var(--app-text-muted, #6b7280);
 }
 
 
 .form-group input:hover {
-    border-color: #e2e0da;
+    border-color: var(--app-border, #e2e0da);
 }
 
 
 .form-group input:focus {
-    border-color: #e2e0da;
+    border-color: var(--app-border, #e2e0da);
 
-    background: #ffffff;
+    background: var(--app-surface, #ffffff);
 
     box-shadow:
         0 0 0 3px rgba(40, 124, 121, 0.15);
@@ -235,7 +235,7 @@
 
     gap: 0.2rem;
 
-    color: #b4232d;
+    color: var(--app-danger, #b4232d);
 
     font-size: 0.8rem;
 }
@@ -279,7 +279,7 @@
 
     background: rgba(59, 130, 246, 0.15);
 
-    color: #405a73;
+    color: var(--app-primary-hover, #405a73);
 
     font-size: 0.75rem;
 
@@ -292,7 +292,7 @@
 
     margin-bottom: 0.25rem;
 
-    color: #216764;
+    color: var(--app-primary-hover, #216764);
 
     font-size: 0.85rem;
 }
@@ -301,7 +301,7 @@
 .info-box p {
     margin: 0;
 
-    color: #93c5fd;
+    color: var(--app-primary-hover, #93c5fd);
 
     font-size: 0.8rem;
 
@@ -342,7 +342,7 @@
 
     padding: 0.8rem 1.4rem;
 
-    background: #287c79;
+    background: var(--app-primary, #287c79);
 
     color: white;
 
@@ -408,7 +408,7 @@
     width: 14px;
     height: 14px;
 
-    border: 2px solid #e2e0da;
+    border: 2px solid var(--app-border, #e2e0da);
 
     border-top-color: white;
 

@@ -5,6 +5,7 @@ import { AsyncPipe, DatePipe } from '@angular/common';
 import { Router, RouterLink } from '@angular/router';
 
 import { DeveloperService } from '../../services/developer.service';
+import { DeveloperResponse } from '../../models/developer-response';
 
 @Component({
   selector: 'app-developer-dashboard',
@@ -22,6 +23,18 @@ import { DeveloperService } from '../../services/developer.service';
   styleUrls: ['./developer-dashboard.component.scss']
 })
 export class DeveloperDashboardComponent implements OnInit {
+
+  readonly fallbackDeveloper: DeveloperResponse = {
+    id: '',
+    firstName: 'Developer',
+    lastName: '',
+    email: '',
+    developerType: 'INDIVIDUAL',
+    role: 'DEVELOPER',
+    status: 'PENDING_VERIFICATION',
+    isVerified: false,
+    createdAt: ''
+  };
 
   developer$ = this.developerService.profile$;
 

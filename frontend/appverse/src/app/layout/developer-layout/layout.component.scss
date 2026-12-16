@@ -21,26 +21,26 @@ $transition: 0.28s cubic-bezier(0.4, 0, 0.2, 1);
 
   /* Stage 1 theme: plain light palette with neutral charcoal accents. */
   --app-bg: #f4f3ef;
-  --app-bg-secondary: #f1f2f3;
+  --app-bg-secondary: var(--app-surface-2, #f1f2f3);
 
-  --sidebar-bg: #ffffff;
-  --toolbar-bg: #ffffff;
+  --sidebar-bg: var(--app-surface, #ffffff);
+  --toolbar-bg: var(--app-surface, #ffffff);
 
-  --card-bg: #ffffff;
+  --card-bg: var(--app-surface, #ffffff);
 
-  --border: #e2e0da;
+  --border: var(--app-border, #e2e0da);
 
-  --text-primary: #252a30;
-  --text-secondary: #4b535b;
-  --text-muted: #62686e;
+  --text-primary: var(--app-text-primary, #252a30);
+  --text-secondary: var(--app-text-secondary, #4b535b);
+  --text-muted: var(--app-text-muted, #62686e);
 
-  --purple: #287c79;
-  --purple-light: #216764;
-  --purple-dark: #1b5553;
+  --purple: var(--app-primary, #287c79);
+  --purple-light: var(--app-primary-hover, #216764);
+  --purple-dark: var(--app-primary-dark, #1b5553);
 
-  --hover-bg: #e8f3f0;
+  --hover-bg: var(--app-hover, #e8f3f0);
 
-  --active-bg: #cfe9e5;
+  --active-bg: var(--app-primary-soft, #cfe9e5);
 
   --shadow:
     0 12px 35px rgba(0, 0, 0, 0.25);
@@ -526,7 +526,7 @@ $transition: 0.28s cubic-bezier(0.4, 0, 0.2, 1);
 
   margin-right: 18px;
 
-  color: #9295a7;
+  color: var(--app-text-muted, #9295a7);
 
   font-size: 23px;
 
@@ -592,7 +592,7 @@ $transition: 0.28s cubic-bezier(0.4, 0, 0.2, 1);
 
   background: var(--active-bg);
 
-  color: #1b5553;
+  color: var(--app-primary-dark, #1b5553);
 
   font-weight: 600;
 
@@ -608,7 +608,7 @@ $transition: 0.28s cubic-bezier(0.4, 0, 0.2, 1);
 
 .custom-list-item.active-link .item-icon {
 
-  color: #216764;
+  color: var(--app-primary-hover, #216764);
 
 }
 
@@ -631,7 +631,7 @@ $transition: 0.28s cubic-bezier(0.4, 0, 0.2, 1);
 
   gap: 12px;
 
-  background: #f8f7f4;
+  background: var(--app-surface-2, #f8f7f4);
 
   border-top: 1px solid var(--border);
 
@@ -933,7 +933,7 @@ $transition: 0.28s cubic-bezier(0.4, 0, 0.2, 1);
 
 .logout-button:hover {
 
-  background: #f8f7f4;
+  background: var(--app-surface-2, #f8f7f4);
 
   color: var(--text-primary) !important;
 
@@ -993,7 +993,7 @@ $transition: 0.28s cubic-bezier(0.4, 0, 0.2, 1);
 .navigation-list::-webkit-scrollbar-thumb,
 .main-content::-webkit-scrollbar-thumb {
 
-  background: #d1d0ca;
+  background: var(--app-border, #d1d0ca);
 
   border-radius: 10px;
 
@@ -1003,7 +1003,7 @@ $transition: 0.28s cubic-bezier(0.4, 0, 0.2, 1);
 .navigation-list::-webkit-scrollbar-thumb:hover,
 .main-content::-webkit-scrollbar-thumb:hover {
 
-  background: #eeede8;
+  background: var(--app-surface-3, #eeede8);
 
 }
 

@@ -7,35 +7,35 @@
 
   --app-bg: #f4f3ef;
 
-  --app-bg-secondary: #f1f2f3;
+  --app-bg-secondary: var(--app-surface-2, #f1f2f3);
 
-  --card-bg: #ffffff;
-
-
-
-  --border: #e2e0da;
+  --card-bg: var(--app-surface, #ffffff);
 
 
 
-  --text-primary: #252a30;
-
-  --text-secondary: #4b535b;
-
-  --text-muted: #62686e;
+  --border: var(--app-border, #e2e0da);
 
 
 
-  --purple: #287c79;
+  --text-primary: var(--app-text-primary, #252a30);
 
-  --purple-light: #216764;
+  --text-secondary: var(--app-text-secondary, #4b535b);
 
-  --purple-dark: #1b5553;
+  --text-muted: var(--app-text-muted, #62686e);
+
+
+
+  --purple: var(--app-primary, #287c79);
+
+  --purple-light: var(--app-primary-hover, #216764);
+
+  --purple-dark: var(--app-primary-dark, #1b5553);
 
 
 
   --hover-bg: rgba(40, 124, 121, 0.09);
 
-  --active-bg: #cfe9e5;
+  --active-bg: var(--app-primary-soft, #cfe9e5);
 
 }
 
@@ -51,7 +51,7 @@
 
   background:
 
-    #f4f3ef;
+    var(--app-bg, #f4f3ef);
 
   color: var(--text-primary);
 
@@ -181,7 +181,7 @@
 
   background: rgba(40, 124, 121, 0.21);
 
-  color: #59616a;
+  color: var(--app-text-secondary, #59616a);
 
 }
 
@@ -383,7 +383,7 @@
 }
 
 .free-filter-pill {
-  color: #287a45;
+  color: var(--app-success, #287a45);
   border-color: rgba(34, 197, 94, 0.2);
   background: rgba(34, 197, 94, 0.08);
 }
@@ -452,9 +452,9 @@
 
 .filter-control select option {
 
-  background: #ffffff;
+  background: var(--app-surface, #ffffff);
 
-  color: #252a30;
+  color: var(--app-text-primary, #252a30);
 
 }
 
@@ -768,7 +768,7 @@
 
   background: rgba(37, 42, 48, 0.12);
 
-  border: 1px solid #e2e0da;
+  border: 1px solid var(--app-border, #e2e0da);
 
   color: var(--purple-light);
 
@@ -918,7 +918,7 @@
 
   border: 1px solid rgba(34, 197, 94, 0.18);
 
-  color: #287a45;
+  color: var(--app-success, #287a45);
 
 }
 
@@ -996,9 +996,9 @@
 
   border-radius: 999px;
 
-  background: #f8f7f4;
+  background: var(--app-surface-2, #f8f7f4);
 
-  border: 1px solid #e2e0da;
+  border: 1px solid var(--app-border, #e2e0da);
 
   color: var(--text-secondary);
 
@@ -1064,7 +1064,7 @@
 
   gap: 3px;
 
-  color: #252a30;
+  color: var(--app-text-primary, #252a30);
 
   font-size: 13px;
 
@@ -1180,7 +1180,7 @@
 
 .details-btn:hover {
 
-  background: #f8f7f4;
+  background: var(--app-surface-2, #f8f7f4);
 
   border-color: rgba(40, 124, 121, 0.25);
 
@@ -1196,7 +1196,7 @@
 
   background: rgba(34, 197, 94, 0.1);
 
-  color: #287a45;
+  color: var(--app-success, #287a45);
 
 }
 
@@ -1242,7 +1242,7 @@
 
   background: rgba(239, 68, 68, 0.08);
 
-  color: #252a30;
+  color: var(--app-text-primary, #252a30);
 
 }
 
@@ -1256,7 +1256,7 @@
 
   background: rgba(239, 68, 68, 0.14);
 
-  color: #252a30;
+  color: var(--app-text-primary, #252a30);
 
 }
 
@@ -1280,7 +1280,7 @@
 
   height: 14px;
 
-  border: 2px solid #e2e0da;
+  border: 2px solid var(--app-border, #e2e0da);
 
   border-top-color: white;
 

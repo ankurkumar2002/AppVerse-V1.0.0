@@ -25,5 +25,8 @@ public interface UserSubscriptionRepository extends JpaRepository<UserSubscripti
 
     boolean existsByUserIdAndSubscriptionPlanIdAndStatus(String userId, String id, UserSubscriptionStatus active);
 
-    UserSubscription findByUserIdAndapplicationId(String userId, String applicationId);
+    UserSubscription findByUserIdAndApplicationId(String userId, String applicationId);
+
+    Optional<UserSubscription> findTopByUserIdAndApplicationIdOrderByCurrentPeriodEndDateDesc(String userId,
+            String applicationId);
 }
