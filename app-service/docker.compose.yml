@@ -2,6 +2,7 @@ services:
   mongodb:
     image: mongo:8.0.8
     container_name: mongodb-app-service
+    mem_limit: 512m
     ports:
       - "27017:27017"
     environment:
@@ -10,3 +11,24 @@ services:
       MONGO_INITDB_DATABASE: app-service
     volumes:
       - ./data:/data/db
+
+  app-service:
+    build: .
+    container_name: app-service
+    mem_limit: 384m
+    ports:
+      - "8080:8080"
+    depends_on:
+      - mongodb
+    volumes:
+      - ./uploads:/app/uploads
+    environment:
+      JAVA_TOOL_OPTIONS: "-Xms128m -Xmx256m -XX:MaxMetaspaceSize=128m -XX:+UseSerialGC"
+      SPRING_DATA_MONGODB_URI: mongodb://root:password@mongodb:27017/app-service?authSource=admin
+      KEYCLOAK_ISSUER_URI: http://host.docker.internal:8181/realms/appverse
+      KEYCLOAK_TOKEN_URI: http://host.docker.internal:8181/realms/appverse/protocol/openid-connect/token
+      KEYCLOAK_SERVER_URL: http://host.docker.internal:8181
+      SUBSCRIPTION_SERVICE_URL: http://host.docker.internal:8086
+      KAFKA_BOOTSTRAP_SERVERS: host.docker.internal:9092
+      APP_UPLOAD_DIR: /app/uploads/
+      MANAGEMENT_ZIPKIN_TRACING_ENDPOINT: http://host.docker.internal:9411/api/v2/spans

@@ -10,3 +10,20 @@ services:
     volumes:
       - ./data:/var/lib/mysql
       - ./docker/mysql/init.sql:/docker-entrypoint-initdb.d/init.sql   
+
+  cart-service:
+    build: .
+    container_name: cart-service
+    mem_limit: 384m
+    ports:
+      - "8083:8083"
+    depends_on:
+      - mysql
+    volumes:
+      - ./uploads:/app/uploads
+    environment:
+      JAVA_TOOL_OPTIONS: "-Xms128m -Xmx256m -XX:MaxMetaspaceSize=128m -XX:+UseSerialGC"
+      SPRING_DATA_MYSQL_URI: jdbc:mysql://localhost:3309/cart_service
+      KEYCLOAK_TOKEN_URI: http://host.docker.internal:8181/realms/appverse/protocol/openid-connect/token
+      KEYCLOAK_SERVER_URL: http://host.docker.internal:8181
+      KEYCLOAK_ISSUER_URI: http://host.docker.internal:8181/realms/appverse/protocol/openid-connect/token
