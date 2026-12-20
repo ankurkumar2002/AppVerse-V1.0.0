@@ -136,6 +136,32 @@ services:
       - sonarqube_data:/opt/sonarqube/data
       - sonarqube_logs:/opt/sonarqube/logs
       - sonarqube_extensions:/opt/sonarqube/extensions    
+  api-gateway:
+    build: .
+    container_name: api-gateway
+    mem_limit: 384m
+    ports:
+      - "9000:9000"
+    environment:
+      JAVA_TOOL_OPTIONS: "-Xms128m -Xmx256m -XX:MaxMetaspaceSize=128m -XX:+UseSerialGC"
+      KEYCLOAK_ISSUER_URI: http://host.docker.internal:8181/realms/appverse
+      KEYCLOAK_TOKEN_URI: http://host.docker.internal:8181/realms/appverse/protocol/openid-connect/token
+      KEYCLOAK_SERVER_URL: http://host.docker.internal:8181
+      SPRINGDOC_SWAGGER_UI_URLS_0_NAME: Application Service
+      SPRINGDOC_SWAGGER_UI_URLS_0_URL: /aggregate/application-service/v3/api-docs
+      SPRINGDOC_SWAGGER_UI_URLS_1_NAME: Developer Service
+      SPRINGDOC_SWAGGER_UI_URLS_1_URL: /aggregate/developer-service/v3/api-docs
+      SPRINGDOC_SWAGGER_UI_URLS_2_NAME: User Service
+      SPRINGDOC_SWAGGER_UI_URLS_2_URL: /aggregate/user-service/v3/api-docs
+      SPRINGDOC_SWAGGER_UI_URLS_3_NAME: Cart Service
+      SPRINGDOC_SWAGGER_UI_URLS_3_URL: /aggregate/cart-service/v3/api-docs
+      SPRINGDOC_SWAGGER_UI_URLS_4_NAME: Order Service
+      SPRINGDOC_SWAGGER_UI_URLS_4_URL: /aggregate/order-service/v3/api-docs
+      SPRINGDOC_SWAGGER_UI_URLS_5_NAME: Payment Service
+      SPRINGDOC_SWAGGER_UI_URLS_5_URL: /aggregate/payment-service/v3/api-docs
+      SPRINGDOC_SWAGGER_UI_URLS_6_NAME: Subscription Service
+      SPRINGDOC_SWAGGER_UI_URLS_6_URL: /aggregate/subscription-service/v3/api-docs
+      
 
 
 volumes:
