@@ -23,7 +23,12 @@ services:
       - ./uploads:/app/uploads
     environment:
       JAVA_TOOL_OPTIONS: "-Xms128m -Xmx256m -XX:MaxMetaspaceSize=128m -XX:+UseSerialGC"
-      SPRING_DATA_MYSQL_URI: jdbc:mysql://localhost:3309/cart_service
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/cart_service
+      SPRING_KAFKA_BOOTSTRAP_SERVERS: host.docker.internal:9092
       KEYCLOAK_TOKEN_URI: http://host.docker.internal:8181/realms/appverse/protocol/openid-connect/token
       KEYCLOAK_SERVER_URL: http://host.docker.internal:8181
-      KEYCLOAK_ISSUER_URI: http://host.docker.internal:8181/realms/appverse/protocol/openid-connect/token
+      KEYCLOAK_ISSUER_URI: http://host.docker.internal:8181/realms/appverse
+      APPLICATION_SERVICE_URL: http://host.docker.internal:8080
+      MANAGEMENT_ZIPKIN_TRACING_ENDPOINT: http://host.docker.internal:9411/api/v2/spans
+
+
