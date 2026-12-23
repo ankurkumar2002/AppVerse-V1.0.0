@@ -12,4 +12,19 @@ services:
       - ./docker/mysql/init.sql:/docker-entrypoint-initdb.d/init.sql
       
 
-    
+  developer-service:
+    build: .
+    container_name: developer-service
+    ports:
+      - "8081:8081"
+    depends_on:
+      - mysql
+    environment:
+      JAVA_TOOL_OPTIONS: "-Xms128m -Xmx256m -XX:MaxMetaspaceSize=128m -XX:+UseSerialGC"
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/developer_service
+      SPRING_KAFKA_BOOTSTRAP_SERVERS: host.docker.internal:9092
+      KEYCLOAK_TOKEN_URI: http://host.docker.internal:8181/realms/appverse/protocol/openid-connect/token
+      KEYCLOAK_SERVER_URL: http://host.docker.internal:8181
+      KEYCLOAK_ISSUER_URI: http://host.docker.internal:8181/realms/appverse
+      IDENTITY_SERVICE_URL: http://host.docker.internal:8085
+      MANAGEMENT_ZIPKIN_TRACING_ENDPOINT: http://host.docker.internal:9411/api/v2/spans
