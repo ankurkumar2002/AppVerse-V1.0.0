@@ -1,0 +1,7 @@
+﻿services:
+  appverse-ui:
+    build: .
+    container_name: appverse-ui
+    mem_limit: 128m
+    ports:
+      - "4200:80"

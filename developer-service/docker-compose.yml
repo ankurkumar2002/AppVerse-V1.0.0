@@ -2,6 +2,8 @@ version: '4'
 services:
   mysql:
     image: mysql:8.3.0
+    mem_limit: 384m
+    command: ["--innodb-buffer-pool-size=64M", "--max-connections=40", "--performance-schema=OFF"]
     container_name: mysql
     ports:
       - "3307:3306"
@@ -15,12 +17,13 @@ services:
   developer-service:
     build: .
     container_name: developer-service
+    mem_limit: 384m
     ports:
       - "8081:8081"
     depends_on:
       - mysql
     environment:
-      JAVA_TOOL_OPTIONS: "-Xms128m -Xmx256m -XX:MaxMetaspaceSize=128m -XX:+UseSerialGC"
+      JAVA_TOOL_OPTIONS: "-Xms64m -Xmx128m -XX:MaxMetaspaceSize=128m -XX:+UseSerialGC"
       SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/developer_service
       SPRING_KAFKA_BOOTSTRAP_SERVERS: host.docker.internal:9092
       KEYCLOAK_TOKEN_URI: http://host.docker.internal:8181/realms/appverse/protocol/openid-connect/token

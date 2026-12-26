@@ -2,6 +2,8 @@ version: '4'
 services:
   mysql:
     image: mysql:8.3.0
+    mem_limit: 384m
+    command: ["--innodb-buffer-pool-size=64M", "--max-connections=40", "--performance-schema=OFF"]
     container_name: cart-mysql
     ports:
       - "3309:3306"
@@ -22,7 +24,7 @@ services:
     volumes:
       - ./uploads:/app/uploads
     environment:
-      JAVA_TOOL_OPTIONS: "-Xms128m -Xmx256m -XX:MaxMetaspaceSize=128m -XX:+UseSerialGC"
+      JAVA_TOOL_OPTIONS: "-Xms64m -Xmx128m -XX:MaxMetaspaceSize=128m -XX:+UseSerialGC"
       SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/cart_service
       SPRING_KAFKA_BOOTSTRAP_SERVERS: host.docker.internal:9092
       KEYCLOAK_TOKEN_URI: http://host.docker.internal:8181/realms/appverse/protocol/openid-connect/token
