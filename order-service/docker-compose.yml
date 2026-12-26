@@ -1,0 +1,31 @@
+version: '4'
+services:
+  mysql:
+    image: mysql:8.3.0
+    mem_limit: 384m
+    command: ["--innodb-buffer-pool-size=64M", "--max-connections=40", "--performance-schema=OFF"]
+    container_name: order-mysql
+    ports:
+      - "3310:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: ankur
+    volumes:
+      - ./data:/var/lib/mysql
+      - ./docker/mysql/init.sql:/docker-entrypoint-initdb.d/init.sql   
+  
+  order-service:
+    build: .
+    container_name: order-service
+    ports:
+      - 8084:8084
+    mem_limit: 384m
+    depends_on:
+      - mysql
+    environment:
+        JAVA_TOOL_OPTIONS: -Xms64m -Xmx128m -XX:MaxMetaspaceSize=128m -XX:+UseSerialGC
+        SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/order_service
+        KEYCLOAK_ISSUER_URI: http://host.docker.internal:8181/realms/appverse
+        KEYCLOAK_TOKEN_URI: http://host.docker.internal:8181/realms/appverse/protocol/openid-connect/token
+        KEYCLOAK_SERVER_URL: http://host.docker.internal:8181
+        MANAGEMENT_ZIPKIN_TRACING_ENDPOINT: http://host.docker.internal:9411/api/v2/spans
+        SPRING_KAFKA_BOOTSTRAP_SERVERS: host.docker.internal:9092

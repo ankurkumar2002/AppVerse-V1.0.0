@@ -1,0 +1,31 @@
+services:
+  mysql:
+    image: mysql:8.3.0
+    mem_limit: 384m
+    command: ["--innodb-buffer-pool-size=64M", "--max-connections=40", "--performance-schema=OFF"]
+    container_name: payment-mysql
+    ports:
+      - "3311:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: ankur
+      MYSQL_DATABASE: payment_service
+    volumes:
+      - ./data:/var/lib/mysql
+      - ./docker/mysql/init.sql:/docker-entrypoint-initdb.d/init.sql
+
+  payment-service:
+    build: .
+    container_name: payment-service
+    mem_limit: 384m
+    ports:
+      - "8088:8088"
+    depends_on:
+      - mysql
+    environment:
+      JAVA_TOOL_OPTIONS: "-Xms64m -Xmx128m -XX:MaxMetaspaceSize=128m -XX:+UseSerialGC"
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/payment_service
+      SPRING_KAFKA_BOOTSTRAP_SERVERS: host.docker.internal:9092
+      KEYCLOAK_ISSUER_URI: http://host.docker.internal:8181/realms/appverse
+      KEYCLOAK_SERVER_URL: http://host.docker.internal:8181
+      ORDER_SERVICE_URL: http://host.docker.internal:8084
+      MANAGEMENT_ZIPKIN_TRACING_ENDPOINT: http://host.docker.internal:9411/api/v2/spans

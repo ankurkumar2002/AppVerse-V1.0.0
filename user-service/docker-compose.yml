@@ -1,12 +1,31 @@
-version: '4'
 services:
   mysql:
     image: mysql:8.3.0
+    mem_limit: 384m
+    command: ["--innodb-buffer-pool-size=64M", "--max-connections=40", "--performance-schema=OFF"]
     container_name: user-mysql
     ports:
       - "3308:3306"
     environment:
       MYSQL_ROOT_PASSWORD: ankur
+      MYSQL_DATABASE: user_service
     volumes:
       - ./data:/var/lib/mysql
-      - ./docker/mysql/init.sql:/docker-entrypoint-initdb.d/init.sql   
+      - ./docker/mysql/init.sql:/docker-entrypoint-initdb.d/init.sql
+
+  user-service:
+    build: .
+    container_name: user-service
+    mem_limit: 384m
+    ports:
+      - "8082:8082"
+    depends_on:
+      - mysql
+    environment:
+      JAVA_TOOL_OPTIONS: "-Xms64m -Xmx128m -XX:MaxMetaspaceSize=128m -XX:+UseSerialGC"
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/user_service
+      SPRING_KAFKA_BOOTSTRAP_SERVERS: host.docker.internal:9092
+      KEYCLOAK_ISSUER_URI: http://host.docker.internal:8181/realms/appverse
+      KEYCLOAK_TOKEN_URI: http://host.docker.internal:8181/realms/appverse/protocol/openid-connect/token
+      IDENTITY_SERVICE_URL: http://host.docker.internal:8085
+      MANAGEMENT_ZIPKIN_TRACING_ENDPOINT: http://host.docker.internal:9411/api/v2/spans

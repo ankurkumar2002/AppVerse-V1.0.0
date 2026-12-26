@@ -1,8 +1,9 @@
 services:
   mongodb:
     image: mongo:8.0.8
+    command: ["mongod", "--wiredTigerCacheSizeGB", "0.25"]
     container_name: mongodb-app-service
-    mem_limit: 512m
+    mem_limit: 320m
     ports:
       - "27017:27017"
     environment:
@@ -23,7 +24,7 @@ services:
     volumes:
       - ./uploads:/app/uploads
     environment:
-      JAVA_TOOL_OPTIONS: "-Xms128m -Xmx256m -XX:MaxMetaspaceSize=128m -XX:+UseSerialGC"
+      JAVA_TOOL_OPTIONS: "-Xms64m -Xmx128m -XX:MaxMetaspaceSize=128m -XX:+UseSerialGC"
       SPRING_DATA_MONGODB_URI: mongodb://root:password@mongodb:27017/app-service?authSource=admin
       KEYCLOAK_ISSUER_URI: http://host.docker.internal:8181/realms/appverse
       KEYCLOAK_TOKEN_URI: http://host.docker.internal:8181/realms/appverse/protocol/openid-connect/token

@@ -8,6 +8,8 @@ services:
       MYSQL_DATABASE: keycloak
       MYSQL_USER: keycloak
       MYSQL_PASSWORD: password
+    mem_limit: 320m
+    command: ["--innodb-buffer-pool-size=64M", "--max-connections=40", "--performance-schema=OFF"]
     volumes:
     - keycloak_mysql_data:/var/lib/mysql
     healthcheck:
@@ -21,6 +23,7 @@ services:
     image: quay.io/keycloak/keycloak:24.0.1
     command: [ "start-dev","--import-realm","--proxy-headers=xforwarded"]
     environment:
+      JAVA_OPTS_APPEND: "-Xms96m -Xmx288m -XX:MaxMetaspaceSize=128m"
       DB_VENDOR: MYSQL
       DB_ADDR: keycloak-mysql
       DB_DATABASE: keycloak
@@ -35,6 +38,7 @@ services:
       - ./docker/keycloak/themes:/opt/keycloak/themes
     depends_on:
       - keycloak-mysql
+    mem_limit: 512m
   keycloak-proxy:
     container_name: keycloak-proxy
     image: nginx:latest
@@ -45,11 +49,15 @@ services:
     depends_on:
       - keycloak
   loki:
+    profiles: ["observability"]
+    mem_limit: 256m
     image: grafana/loki:main
     command: ['-config.file=/etc/loki/local-config.yaml']
     ports:
       - '3100:3100'
   prometheus:
+    profiles: ["observability"]
+    mem_limit: 256m
     image: prom/prometheus:v2.46.0
     command:
       - --enable-feature=exemplar-storage
@@ -59,6 +67,8 @@ services:
     ports:
       - '9090:9090'
   tempo:
+    profiles: ["observability"]
+    mem_limit: 256m
     image: grafana/tempo:2.2.2
     command: ['-config.file=/etc/tempo.yaml']
     volumes:
@@ -68,6 +78,8 @@ services:
       - '3110:3100' 
       - '9411:9411' 
   grafana:
+    profiles: ["observability"]
+    mem_limit: 256m
     image: grafana/grafana:10.1.0
     volumes:
       - ./docker/grafana:/etc/grafana/provisioning/datasources:ro
@@ -81,11 +93,13 @@ services:
   kafka:
     image: apache/kafka:4.0.0
     container_name: kafka
+    mem_limit: 640m
 
     ports:
       - "9092:9092"
 
     environment:
+      KAFKA_HEAP_OPTS: "-Xms192m -Xmx384m"
       KAFKA_NODE_ID: 1
 
       KAFKA_PROCESS_ROLES: broker,controller
@@ -115,6 +129,8 @@ services:
   sonarqube-db:
     image: postgres:15
     container_name: sonarqube-db
+    mem_limit: 256m
+    profiles: ["quality"]
     environment:
       POSTGRES_USER: sonar
       POSTGRES_PASSWORD: sonar
@@ -124,6 +140,8 @@ services:
   sonarqube:
     image: sonarqube:lts-community
     container_name: sonarqube
+    mem_limit: 1536m
+    profiles: ["quality"]
     depends_on:
       - sonarqube-db
     ports:
@@ -143,7 +161,7 @@ services:
     ports:
       - "9000:9000"
     environment:
-      JAVA_TOOL_OPTIONS: "-Xms128m -Xmx256m -XX:MaxMetaspaceSize=128m -XX:+UseSerialGC"
+      JAVA_TOOL_OPTIONS: "-Xms64m -Xmx128m -XX:MaxMetaspaceSize=128m -XX:+UseSerialGC"
       KEYCLOAK_ISSUER_URI: http://host.docker.internal:8181/realms/appverse
       KEYCLOAK_TOKEN_URI: http://host.docker.internal:8181/realms/appverse/protocol/openid-connect/token
       KEYCLOAK_SERVER_URL: http://host.docker.internal:8181
