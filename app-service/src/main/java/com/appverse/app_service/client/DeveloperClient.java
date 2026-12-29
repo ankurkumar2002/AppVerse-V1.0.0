@@ -5,7 +5,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestParam;
 
-@FeignClient(name = "developerClient", url = "http://localhost:8081")
+@FeignClient(name = "developerClient", url = "${app.services.developer.url}")
 public interface DeveloperClient {
 
     @GetMapping("/api/developers/exists")

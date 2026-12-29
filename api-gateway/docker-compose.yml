@@ -162,9 +162,7 @@ services:
       - "9000:9000"
     environment:
       JAVA_TOOL_OPTIONS: "-Xms64m -Xmx128m -XX:MaxMetaspaceSize=128m -XX:+UseSerialGC"
-      KEYCLOAK_ISSUER_URI: http://host.docker.internal:8181/realms/appverse
-      KEYCLOAK_TOKEN_URI: http://host.docker.internal:8181/realms/appverse/protocol/openid-connect/token
-      KEYCLOAK_SERVER_URL: http://host.docker.internal:8181
+      SPRING_PROFILES_ACTIVE: docker
       SPRINGDOC_SWAGGER_UI_URLS_0_NAME: Application Service
       SPRINGDOC_SWAGGER_UI_URLS_0_URL: /aggregate/application-service/v3/api-docs
       SPRINGDOC_SWAGGER_UI_URLS_1_NAME: Developer Service

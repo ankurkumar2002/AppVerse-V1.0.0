@@ -1,6 +1,7 @@
 package com.appverse.identity_service.keycloakClient;
 
 import java.util.List;
+import java.util.Locale;
 
 import org.keycloak.OAuth2Constants;
 import org.keycloak.admin.client.Keycloak;
@@ -51,7 +52,7 @@ public class KeycloakClientImpl implements KeycloakClient {
     public void assignRole(String userId, String role) {
         RoleRepresentation roleRep = keycloak.realm(realm)
                 .roles()
-                .get(role.toLowerCase())
+                .get(role.trim().toUpperCase(Locale.ROOT))
                 .toRepresentation();
 
         keycloak.realm(realm)

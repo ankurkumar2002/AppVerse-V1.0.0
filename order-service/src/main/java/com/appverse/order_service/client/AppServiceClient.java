@@ -6,7 +6,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 
 import com.appverse.order_service.dto.AppDetails;
 
-@FeignClient(name = "app-service", url = "http://localhost:8080")
+@FeignClient(name = "app-service", url = "${app.services.application.url}")
 public interface AppServiceClient {
 
     @GetMapping("/api/apps/internal/{id}")

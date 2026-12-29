@@ -44,14 +44,10 @@ export const roleGuard = (expectedRoles: string[]): CanActivateFn => {
 
         sessionStorage.setItem(
           'authError',
-          'You do not have permission to access this page. Please login with the correct credentials.'
+          'Complete your developer profile to receive developer access.'
         );
 
-        await kc.logout({
-          redirectUri: `${window.location.origin}/landing`
-        });
-
-        return false;
+        return router.createUrlTree(['/developer/create']);
       }
 
       return true;
