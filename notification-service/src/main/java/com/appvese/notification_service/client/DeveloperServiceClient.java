@@ -6,7 +6,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import com.appvese.notification_service.dto.DeveloperEmailResponse;
 
-@FeignClient(name = "developer-service", url = "http://localhost:8081")
+@FeignClient(name = "developer-service", url = "${app.services.developer.url}")
 public interface DeveloperServiceClient {
 
     @GetMapping("/api/developers/internal/{developerId}/email")

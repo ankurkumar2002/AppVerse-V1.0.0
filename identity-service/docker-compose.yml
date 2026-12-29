@@ -7,7 +7,4 @@ services:
       - "8085:8085"
     environment:
         JAVA_TOOL_OPTIONS: -Xms64m -Xmx128m -XX:MaxMetaspaceSize=128m -XX:+UseSerialGC
-        KEYCLOAK_ISSUER_URI: http://host.docker.internal:8181/realms/appverse
-        KEYCLOAK_TOKEN_URI: http://host.docker.internal:8181/realms/appverse/protocol/openid-connect/token
-        KEYCLOAK_SERVER_URL: http://host.docker.internal:8181
-        MANAGEMENT_ZIPKIN_TRACING_ENDPOINT: http://host.docker.internal:9411/api/v2/spans
+        SPRING_PROFILES_ACTIVE: docker

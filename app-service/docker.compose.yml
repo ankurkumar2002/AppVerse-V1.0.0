@@ -25,11 +25,4 @@ services:
       - ./uploads:/app/uploads
     environment:
       JAVA_TOOL_OPTIONS: "-Xms64m -Xmx128m -XX:MaxMetaspaceSize=128m -XX:+UseSerialGC"
-      SPRING_DATA_MONGODB_URI: mongodb://root:password@mongodb:27017/app-service?authSource=admin
-      KEYCLOAK_ISSUER_URI: http://host.docker.internal:8181/realms/appverse
-      KEYCLOAK_TOKEN_URI: http://host.docker.internal:8181/realms/appverse/protocol/openid-connect/token
-      KEYCLOAK_SERVER_URL: http://host.docker.internal:8181
-      SUBSCRIPTION_SERVICE_URL: http://host.docker.internal:8086
-      KAFKA_BOOTSTRAP_SERVERS: host.docker.internal:9092
-      APP_UPLOAD_DIR: /app/uploads/
-      MANAGEMENT_ZIPKIN_TRACING_ENDPOINT: http://host.docker.internal:9411/api/v2/spans
+      SPRING_PROFILES_ACTIVE: docker

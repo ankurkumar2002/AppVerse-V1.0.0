@@ -4,6 +4,7 @@ import java.util.Set;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.web.servlet.function.RouterFunction;
 import org.springframework.web.servlet.function.ServerResponse;
 
@@ -17,6 +18,21 @@ public class Routes {
 
         private final ApiHelperMethod apiHelper;
         private final ApiDocsHelperMethod docsHelper;
+
+        @Value("${app.services.application.url}")
+        private String applicationServiceUrl;
+        @Value("${app.services.developer.url}")
+        private String developerServiceUrl;
+        @Value("${app.services.user.url}")
+        private String userServiceUrl;
+        @Value("${app.services.cart.url}")
+        private String cartServiceUrl;
+        @Value("${app.services.order.url}")
+        private String orderServiceUrl;
+        @Value("${app.services.payment.url}")
+        private String paymentServiceUrl;
+        @Value("${app.services.subscription.url}")
+        private String subscriptionServiceUrl;
 
         public Routes(ApiHelperMethod apiHelper,
                         ApiDocsHelperMethod docsHelper) {
@@ -32,7 +48,7 @@ public class Routes {
                                 new ServiceConfig(
                                                 "application-service-api",
                                                 "/api/apps/**",
-                                                "http://localhost:8080",
+                                                applicationServiceUrl,
                                                 "applicationServiceCB"),
                                 RoutePolicy.userAndDeveloper());
         }
@@ -43,7 +59,7 @@ public class Routes {
                                 new ServiceConfig(
                                                 "category-service-api",
                                                 "/api/categories/**",
-                                                "http://localhost:8080",
+                                                applicationServiceUrl,
                                                 "categoryServiceCB"),
                                 RoutePolicy.userAndDeveloper());
         }
@@ -54,7 +70,7 @@ public class Routes {
                                 new ServiceConfig(
                                                 "developer-profile-create",
                                                 "/api/developers",
-                                                "http://localhost:8081",
+                                                developerServiceUrl,
                                                 "developerServiceCB"),
                                 RoutePolicy.profileCreation() // 🔥 SAME AS USER
                 );
@@ -66,7 +82,7 @@ public class Routes {
                                 new ServiceConfig(
                                                 "developer-service-api",
                                                 "/api/developers/**",
-                                                "http://localhost:8081",
+                                                developerServiceUrl,
                                                 "developerServiceCB"),
                                 RoutePolicy.developerOnly());
         }
@@ -77,7 +93,7 @@ public class Routes {
                                 new ServiceConfig(
                                                 "user-profile-create",
                                                 "/api/v1/users",
-                                                "http://localhost:8082",
+                                                userServiceUrl,
                                                 "userServiceCB"),
                                 RoutePolicy.profileCreation() // ✅ NO ROLE CHECK
                 );
@@ -89,7 +105,7 @@ public class Routes {
                                 new ServiceConfig(
                                                 "user-onboarding-api",
                                                 "/api/v1/users/keycloak/**",
-                                                "http://localhost:8082",
+                                                userServiceUrl,
                                                 "userServiceCB"),
                                 RoutePolicy.profileCreation());
         }
@@ -100,7 +116,7 @@ public class Routes {
                                 new ServiceConfig(
                                                 "user-service-api",
                                                 "/api/v1/users/**",
-                                                "http://localhost:8082",
+                                                userServiceUrl,
                                                 "userServiceCB"),
                                 RoutePolicy.userOnly());
         }
@@ -111,7 +127,7 @@ public class Routes {
                                 new ServiceConfig(
                                                 "cart-service-api",
                                                 "/api/v1/carts/**",
-                                                "http://localhost:8083",
+                                                cartServiceUrl,
                                                 "cartServiceCB"),
                                 RoutePolicy.userOnly());
         }
@@ -122,7 +138,7 @@ public class Routes {
                                 new ServiceConfig(
                                                 "order-service-api",
                                                 "/api/v1/orders/**",
-                                                "http://localhost:8084",
+                                                orderServiceUrl,
                                                 "orderServiceCB"),
                                 RoutePolicy.userOnly());
         }
@@ -133,7 +149,7 @@ public class Routes {
                                 new ServiceConfig(
                                                 "payment-service-api",
                                                 "/api/v1/payments/**",
-                                                "http://localhost:8085",
+                                                paymentServiceUrl,
                                                 "paymentServiceCB"),
                                 RoutePolicy.userOnly());
         }
@@ -144,7 +160,7 @@ public class Routes {
                                 new ServiceConfig(
                                                 "subscription-service-api",
                                                 "/api/v1/subscriptions/**",
-                                                "http://localhost:8086",
+                                                subscriptionServiceUrl,
                                                 "subscriptionServiceCB"),
                                 RoutePolicy.userOnly());
         }
@@ -155,7 +171,7 @@ public class Routes {
                                 new ServiceConfig(
                                                 "subscription-plan-service-api",
                                                 "/api/v1/subscription-plans/**",
-                                                "http://localhost:8086",
+                                                subscriptionServiceUrl,
                                                 "subscriptionPlanServiceCB"),
                                 RoutePolicy.userOnly());
         }
@@ -167,7 +183,7 @@ public class Routes {
                 return docsHelper.apiDocsRoute(
                                 "application-service-apidocs",
                                 "/aggregate/application-service/v3/api-docs",
-                                "http://localhost:8080");
+                                applicationServiceUrl);
         }
 
         @Bean
@@ -175,7 +191,7 @@ public class Routes {
                 return docsHelper.apiDocsRoute(
                                 "developer-service-apidocs",
                                 "/aggregate/developer-service/v3/api-docs",
-                                "http://localhost:8081");
+                                developerServiceUrl);
         }
 
         @Bean
@@ -183,7 +199,7 @@ public class Routes {
                 return docsHelper.apiDocsRoute(
                                 "user-service-apidocs",
                                 "/aggregate/user-service/v3/api-docs",
-                                "http://localhost:8082");
+                                userServiceUrl);
         }
 
         @Bean
@@ -191,7 +207,7 @@ public class Routes {
                 return docsHelper.apiDocsRoute(
                                 "cart-service-apidocs",
                                 "/aggregate/cart-service/v3/api-docs",
-                                "http://localhost:8083");
+                                cartServiceUrl);
         }
 
         @Bean
@@ -199,7 +215,7 @@ public class Routes {
                 return docsHelper.apiDocsRoute(
                                 "order-service-apidocs",
                                 "/aggregate/order-service/v3/api-docs",
-                                "http://localhost:8084");
+                                orderServiceUrl);
         }
 
         @Bean
@@ -207,7 +223,7 @@ public class Routes {
                 return docsHelper.apiDocsRoute(
                                 "payment-service-apidocs",
                                 "/aggregate/payment-service/v3/api-docs",
-                                "http://localhost:8085");
+                                paymentServiceUrl);
         }
 
         @Bean
@@ -215,6 +231,6 @@ public class Routes {
                 return docsHelper.apiDocsRoute(
                                 "subscription-service-apidocs",
                                 "/aggregate/subscription-service/v3/api-docs",
-                                "http://localhost:8086");
+                                subscriptionServiceUrl);
         }
 }

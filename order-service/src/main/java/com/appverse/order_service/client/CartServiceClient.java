@@ -6,7 +6,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 
 import com.appverse.order_service.dto.CartResponse;
 
-@FeignClient(name="cart-service", url = "http://localhost:8083")
+@FeignClient(name="cart-service", url = "${app.services.cart.url}")
 public interface CartServiceClient {
     @DeleteMapping("/api/v1/carts/internal/clearcart/{userId}")
     CartResponse clearMyCartInternal(@PathVariable("userId") String userId);
